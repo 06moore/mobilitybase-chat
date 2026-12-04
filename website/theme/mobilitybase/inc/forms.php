@@ -168,7 +168,7 @@ function mb_form_render( $atts = array() ) {
 		<input type="hidden" name="mb_options_label" value="<?php echo esc_attr( $a['options_label'] ); ?>">
 		<input type="hidden" name="mb_product" value="<?php echo esc_attr( $a['product'] ); ?>" data-mb-product>
 		<div class="mb-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="mb_website" tabindex="-1" autocomplete="off"></label></div>
-		<p class="mb-form__urgent"><strong>Lift broken down or need an emergency call-out?</strong> Please call us on <?php echo mb_tel(); // phpcs:ignore ?>. This form isn’t checked out of hours or at weekends.</p>
+		<p class="mb-form__urgent"><strong>Lift broken down?</strong> Please call us on <?php echo mb_tel(); // phpcs:ignore ?>. Emergency call-outs in the evenings and at weekends are for Silver and Gold plan customers. This form isn’t checked out of hours or at weekends.</p>
 		<div class="mb-form__grid">
 			<?php foreach ( $fields as $f ) :
 				list( $label, $type, $ac, $req ) = $defs[ $f ];
@@ -192,12 +192,12 @@ function mb_form_render( $atts = array() ) {
 					<?php endif; ?>
 				</div>
 				<?php if ( 'email' === $f && in_array( 'phone', $fields, true ) ) : ?>
-					<fieldset class="mb-field mb-field--wide mb-field--radios mb-field--pref" data-mb-pref>
-						<legend>How should we get back to you?</legend>
-						<?php foreach ( mb_contact_prefs() as $i => $pref ) : ?>
-							<label><input type="radio" name="mb_pref" value="<?php echo esc_attr( $pref ); ?>"<?php checked( 0, $i ); ?>> <?php echo esc_html( $pref ); ?></label>
-						<?php endforeach; ?>
-					</fieldset>
+					<div class="mb-field">
+						<label for="<?php echo esc_attr( $fid ); ?>-pref">How should we get back to you?</label>
+						<select id="<?php echo esc_attr( $fid ); ?>-pref" name="mb_pref" data-mb-pref>
+							<?php foreach ( mb_contact_prefs() as $pref ) : ?><option value="<?php echo esc_attr( $pref ); ?>"><?php echo esc_html( $pref ); ?></option><?php endforeach; ?>
+						</select>
+					</div>
 				<?php endif; ?>
 			<?php endforeach; ?>
 			<?php if ( $a['options'] && ! in_array( 'message', $fields, true ) ) : ?>

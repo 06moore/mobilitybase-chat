@@ -107,11 +107,15 @@
 				var l = form.querySelector('label[for="' + f.id + '"]');
 				var s = l && l.querySelector('.mb-req');
 				if (on && !s) { s = document.createElement('span'); s.className = 'mb-req'; s.setAttribute('aria-hidden', 'true'); s.textContent = '*'; l.appendChild(document.createTextNode(' ')); l.appendChild(s); }
-				if (!on && s) { s.previousSibling && s.previousSibling.nodeType === 3 && s.previousSibling.remove(); s.remove(); setError(f, ''); }
+				if (!on && s) {
+					var t = s.previousSibling;
+					if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/\s+$/, '');
+					s.remove();
+					setError(f, '');
+				}
 			};
 			var sync = function () {
-				var c = pref.querySelector('input:checked');
-				var byEmail = c && c.value === 'Email';
+				var byEmail = pref.value === 'Email';
 				tel.required = !byEmail; mail.required = byEmail;
 				star(tel, !byEmail); star(mail, byEmail);
 			};
@@ -124,7 +128,7 @@
 			form.querySelectorAll('input, textarea').forEach(function (f) {
 				if (f.type === 'hidden' || f.name === 'mb_website' || f.type === 'radio') return;
 				var msg = '';
-				if (f.required && !f.value.trim()) msg = 'This field is required.';
+				if (f.required && !f.value.trim()) msg = f.type === 'email' ? 'Please enter your email address so we can reply.' : 'This field is required.';
 				else if (f.type === 'email' && f.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) msg = 'Please enter a valid email address.';
 				else if (f.type === 'tel' && f.value && f.value.replace(/\D/g, '').length < 10) msg = 'Please enter a valid phone number.';
 				setError(f, msg);

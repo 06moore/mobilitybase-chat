@@ -203,6 +203,7 @@ a.more:hover{text-decoration:underline}
 form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;box-shadow:0 10px 30px rgba(13,36,25,.08)}
 label{font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
 .full{grid-column:1/-1}
+label[data-req="true"]>span::after{content:" *";color:#c62828}
 .urgent{margin:0;padding:12px 14px;background:#fff6e5;border-left:4px solid #e0a100;border-radius:8px;font-size:15px;line-height:1.5}.urgent a{font-weight:700;color:var(--ink);white-space:nowrap}
 .pref{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
 .pref legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
@@ -414,13 +415,13 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
     <div class="areas"><span>Kent</span><span>Sussex</span><span>London</span><span>Tonbridge</span><span>Maidstone</span><span>Sevenoaks</span><span>Tunbridge Wells</span><span>Crawley</span><span>Dartford</span></div>
   </div>
   <form id="f">
-    <p class="urgent full"><b>Lift broken down or need an emergency call-out?</b> Please call us on <a href="tel:02089363060">0208 936 3060</a>. This form isn’t checked out of hours or at weekends.</p>
+    <p class="urgent full"><b>Lift broken down?</b> Please call us on <a href="tel:02089363060">0208 936 3060</a>. Emergency call-outs in the evenings and at weekends are for Silver and Gold plan customers. This form isn’t checked out of hours or at weekends.</p>
     <label>Your name<input id="nm" required autocomplete="name"></label>
-    <label>Phone number<input id="tel" type="tel" required autocomplete="tel"></label>
-    <label class="full">Email address<input id="em" type="email" autocomplete="email"></label>
+    <label><span>Phone number</span><input id="tel" type="tel" required autocomplete="tel"></label>
+    <label class="full"><span>Email address</span><input id="em" type="email" autocomplete="email"></label>
     <label class="full">What do you need?<select id="nd"><option>A new or reconditioned stairlift</option><option>A home lift</option><option>A service plan for my lift</option><option>A repair</option><option>A stairlift removal</option></select></label>
     <label>Postcode<input id="pc" autocomplete="postal-code"></label>
-    <fieldset class="pref"><legend>How should we get back to you?</legend><label><input type="radio" name="pref" value="call" checked>Phone call</label><label><input type="radio" name="pref" value="email">Email</label></fieldset>
+    <label>How should we get back to you?<select id="pref"><option value="call">Phone call</option><option value="email">Email</option></select></label>
     <label class="full">Anything else? (optional)<textarea id="ms" rows="3"></textarea></label>
     <button class="btn full pill" type="submit">Send my enquiry</button>
     <div class="ok" id="ok" hidden>This is a design concept, so nothing was sent. On the real site this goes straight to the office.</div>
@@ -463,7 +464,8 @@ const PR=[[95,245,345],[95,345,445],[145,645,795],[95,345,445]],picks=[...docume
 const pick=b=>{picks.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});PR[+b.dataset.k].forEach((v,i)=>pp[i].textContent=v);document.getElementById('plk').textContent=b.textContent.trim().toLowerCase();};
 picks.forEach(b=>{b.addEventListener('mouseenter',()=>pick(b));b.addEventListener('click',()=>pick(b));b.addEventListener('focus',()=>pick(b));});
 const tel=document.getElementById('tel'),em=document.getElementById('em');
-document.querySelectorAll('input[name=pref]').forEach(r=>r.addEventListener('change',()=>{const byEmail=r.value==='email'&&r.checked;em.required=byEmail;tel.required=!byEmail;}));
+const pref=document.getElementById('pref'),emL=em.closest('label'),telL=tel.closest('label');
+const syncPref=()=>{const byEmail=pref.value==='email';em.required=byEmail;tel.required=!byEmail;emL.dataset.req=byEmail;telL.dataset.req=!byEmail;};pref.addEventListener('change',syncPref);syncPref();
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});
 }
 </script>
