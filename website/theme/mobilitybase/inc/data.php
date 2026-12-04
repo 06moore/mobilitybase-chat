@@ -452,8 +452,13 @@ function mb_review_summary() {
  */
 function mb_hero_slides() {
 	return array(
-		array( 'install-stairlift-kent.webp', 'Straight stairlift installed by Mobilitybase in a home in Kent', 'Installed by Mobilitybase · Kent' ),
+		array( 'install-synergy-stairlift-kent.webp', 'Bespoke Synergy straight stairlift installed by Mobilitybase in Kent', 'Installed by Mobilitybase · Kent' ),
 		array( 'install-homelift-sussex.webp', 'Through-floor home lift installed by Mobilitybase in a home in Sussex', 'Installed by Mobilitybase · Sussex' ),
+		array( 'install-stairlift-tonbridge.webp', 'Straight stairlift installed by Mobilitybase in Tonbridge, Kent', 'Installed by Mobilitybase · Kent' ),
 		array( 'install-homelift-london.webp', 'Through-floor home lift with fold-down seat installed by Mobilitybase in London', 'Installed by Mobilitybase · London' ),
+		array( 'install-platform-lift-tunbridge-wells.webp', 'Pollock 40 Series platform lift installed by Mobilitybase at a village hall in Tunbridge Wells, Kent', 'Installed by Mobilitybase · Kent' ),
+		array( 'install-savaria-k2-stairlift.webp', 'Savaria K2 straight stairlift installed by Mobilitybase', 'Installed by Mobilitybase' ),
+		array( 'install-stairlift-kent.webp', 'Straight stairlift installed by Mobilitybase in a home in Kent', 'Installed by Mobilitybase · Kent' ),
+		array( 'install-flow-x-curved-stairlift.webp', 'Flow X curved stairlift installed by Mobilitybase', 'Installed by Mobilitybase' ),
 	);
 }
