@@ -205,7 +205,7 @@ $prices = mb_prices();
 		<ul class="mb-about__facts">
 			<li><strong>Since <?php echo esc_html( mb_biz( 'founded' ) ); ?></strong><span>Family-run</span></li>
 			<li><strong>5.0 ★</strong><span>From <?php echo esc_html( mb_review_summary()['count'] ); ?> Google reviews</span></li>
-			<li><strong>DBS-checked</strong><span>Fully insured engineers</span></li>
+			<li><strong>Fully insured</strong><span>Professionally fitted</span></li>
 			<li><strong>1 year+</strong><span>Guarantee on every lift</span></li>
 			<li class="mb-about__addr"><strong>Where we’re based</strong><span><?php echo esc_html( mb_biz( 'street' ) . ', ' . mb_biz( 'locality' ) . ', ' . mb_biz( 'town' ) . ' ' . mb_biz( 'postcode' ) ); ?></span></li>
 		</ul>
