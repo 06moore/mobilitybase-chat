@@ -12,7 +12,7 @@ $cat   = mb_products()[ $slug ]['name'] ?? '';
 	<div class="mb-wrap">
 		<h1 class="mb-pagetitle"><?php echo esc_html( $range['h1'] ); ?></h1>
 		<?php if ( $mb_rp = mb_range_price( $slug ) ) : ?>
-			<p class="mb-rangeprice"><span class="mb-pricebadge"><?php echo esc_html( $mb_rp ); ?></span> <span class="mb-rangeprice__note">Fully fitted with a minimum 1-year guarantee. Your exact price is confirmed in writing after a free, no-obligation home survey. VAT relief may apply if the lift is for someone with a long-term illness or disability.</span></p>
+			<p class="mb-rangeprice"><span class="mb-pricebadge"><?php echo esc_html( $mb_rp ); ?></span> <span class="mb-rangeprice__note">Fully fitted, with 1 year of Gold cover included. Your exact price is confirmed in writing after a free, no-obligation home survey. VAT relief may apply if the lift is for someone with a long-term illness or disability.</span></p>
 		<?php endif; ?>
 		<p class="mb-section__intro"><?php echo esc_html( $range['intro'] ); ?></p>
 		<div class="mb-included">
@@ -21,7 +21,7 @@ $cat   = mb_products()[ $slug ]['name'] ?? '';
 				<li><?php echo mb_icon( 'pin' ); // phpcs:ignore ?><span><strong>Free home survey</strong> No obligation — we measure up and talk you through the options.</span></li>
 				<li><?php echo mb_icon( 'pound' ); // phpcs:ignore ?><span><strong>Written quote</strong> Your price in writing before anything is ordered.</span></li>
 				<li><?php echo mb_icon( 'wrench' ); // phpcs:ignore ?><span><strong>Fitted by our own engineers</strong> DBS-checked and fully insured.</span></li>
-				<li><?php echo mb_icon( 'shield' ); // phpcs:ignore ?><span><strong>Minimum 1-year guarantee</strong> Then optional service plans to keep it running.</span></li>
+				<li><?php echo mb_icon( 'shield' ); // phpcs:ignore ?><span><strong>1 year of Gold cover</strong> Priority breakdown cover, parts and labour included. Then optional service plans.</span></li>
 			</ul>
 		</div>
 		<?php if ( ! empty( $range['install'] ) ) : ?>
@@ -55,6 +55,7 @@ $cat   = mb_products()[ $slug ]['name'] ?? '';
 							<ul class="mb-plan__list">
 								<?php foreach ( $col[2] as $item ) : ?><li><?php echo mb_icon( 'check' ); // phpcs:ignore ?><?php echo esc_html( $item ); ?></li><?php endforeach; ?>
 							</ul>
+							<?php if ( ! empty( $col[3] ) ) : ?><p class="mb-compare__more"><a href="<?php echo esc_url( home_url( $col[3][1] ) ); ?>"><?php echo esc_html( $col[3][0] ); ?> <?php echo mb_icon( 'arrow' ); // phpcs:ignore ?></a></p><?php endif; ?>
 						</div>
 					<?php endforeach; ?>
 				</div>

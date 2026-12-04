@@ -67,8 +67,8 @@ function mb_ranges() {
 			'compare' => array(
 				'title' => 'New or reconditioned: which is right for you?',
 				'cols'  => array(
-					array( 'New stairlift', 'From £2,300 + VAT, fully fitted', array( 'A brand-new lift and rail', 'Choose from our current models', 'Minimum 1-year guarantee', 'Optional service plans afterwards' ) ),
-					array( 'Reconditioned stairlift', 'From £1,400 + VAT, fully fitted', array( 'A quality used lift, checked and reconditioned', 'Fitted by our own engineers', 'Minimum 1-year guarantee', 'Subject to stock: we’ll tell you at your survey if one will suit your stairs' ) ),
+					array( 'New stairlift', 'From £2,300 + VAT, fully fitted', array( 'A brand-new lift and rail', 'Choose from our current models', '1 year of Gold cover included', 'Optional service plans afterwards' ) ),
+					array( 'Reconditioned stairlift', 'From £1,400 + VAT, fully fitted', array( 'New batteries, worn parts replaced and safety-tested', 'Fitted by our own engineers', '1 year of Gold cover included', 'Subject to stock: we’ll tell you at your survey if one will suit your stairs' ), array( 'More about reconditioned stairlifts', '/reconditioned-stairlifts-kent' ) ),
 				),
 				'note'  => 'Reconditioned is a sensible choice when budget matters or the lift may only be needed for a while. Either way, you get the same survey, installation and aftercare.',
 			),
@@ -234,7 +234,7 @@ function mb_brands() {
 /**
  * Prices shown on the site. Leave a value empty ('') to hide it everywhere.
  * All prices exclude VAT (2026 private price list). New lifts are fully fitted
- * with a minimum 1-year guarantee.
+ * with 1 year of Gold cover included.
  */
 function mb_prices() {
 	return array(
@@ -314,7 +314,7 @@ function mb_landings() {
 		'form_title' => 'Get a free removal quote',
 	);
 	$install  = array(
-		'ticks' => array( 'Straight, curved & reconditioned stairlifts', 'Free, no-obligation home survey', 'Minimum 1-year guarantee on every lift', 'Installed by our own DBS-checked engineers' ),
+		'ticks' => array( 'Straight, curved & reconditioned stairlifts', 'Free, no-obligation home survey', '1 year of Gold cover with every lift', 'Installed by our own DBS-checked engineers' ),
 		'price' => $p['recon_from'] ? sprintf( 'Reconditioned from £%s · New from £%s (+ VAT)', number_format( $p['recon_from'] ), number_format( $p['straight_from'] ) ) : '',
 		'form'  => 'fields="name,phone,email,postcode,message" title="Stairlift survey request" options="Straight stairlift|Curved stairlift|Not sure / Need advice" options_label="What type of stairs do you have?" button="Book my free survey"',
 		'form_title' => 'Book a free home survey',
@@ -347,6 +347,12 @@ function mb_landings() {
 			'form'  => 'fields="name,phone,email,postcode,message" title="Stairlift service booking" options="Straight stairlift|Curved stairlift|Not sure" options_label="What type of stairlift is it?" button="Book my service"',
 			'form_title' => 'Book a stairlift service',
 		),
+		'reconditioned-stairlifts-kent' => array(
+			'ticks' => array( 'New batteries and worn parts replaced', 'Safety-tested before it is fitted', '1 year of Gold cover included', 'Fitted by our own DBS-checked engineers' ),
+			'price' => $p['recon_from'] ? sprintf( 'Reconditioned from £%s + VAT, fully fitted', number_format( $p['recon_from'] ) ) : '',
+			'form'  => 'fields="name,phone,email,postcode,message" title="Reconditioned stairlift enquiry" options="Straight stairs|Curved stairs|Not sure" options_label="What type of stairs do you have?" button="Book my free survey"',
+			'form_title' => 'Book a free home survey',
+		),
 		'loler-examinations' => array(
 			'ticks' => array( 'Thorough examinations with certification', 'Care homes, landlords & commercial sites', 'Lifts and hoists of all major makes' ),
 			'price' => '',
@@ -354,7 +360,7 @@ function mb_landings() {
 			'form_title' => 'Request a LOLER quote',
 		),
 		'lift-installations' => array(
-			'ticks' => array( 'Stairlifts, homelifts, platform lifts & hoists', 'Free, no-obligation home survey', 'Minimum 1-year guarantee on every lift', 'Full aftercare from local engineers' ),
+			'ticks' => array( 'Stairlifts, homelifts, platform lifts & hoists', 'Free, no-obligation home survey', '1 year of Gold cover with every lift', 'Full aftercare from local engineers' ),
 			'price' => '',
 			'form'  => 'fields="name,phone,email,postcode,message" title="Installation enquiry" options="Stairlift|Homelift / through-floor lift|Platform lift|Ceiling hoist|Not sure yet" options_label="What are you interested in?" button="Book my free survey"',
 			'form_title' => 'Book a free home survey',

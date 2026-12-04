@@ -28,6 +28,7 @@ function mb_default_menu() {
 	return array(
 		array( 'Stairlifts & Lifts', '/products', array(
 			array( 'Straight stairlifts', '/straight-stairlift-range' ),
+			array( 'Reconditioned stairlifts', '/reconditioned-stairlifts-kent' ),
 			array( 'Curved stairlifts', '/curved-stairlift-range' ),
 			array( 'Homelifts', '/homelift-range' ),
 			array( 'Platform lifts', '/platform-lift-range' ),
@@ -61,6 +62,7 @@ function mb_footer_services() {
 		array( 'Stairlift Servicing', '/stairlift-servicing-kent' ),
 		array( 'Warranty & Service Plans', '/aftercare-warranty' ),
 		array( 'Stairlifts', '/straight-stairlift-range' ),
+		array( 'Reconditioned Stairlifts', '/reconditioned-stairlifts-kent' ),
 		array( 'Home lifts & Through-Floor Lifts', '/homelift-range' ),
 		array( 'Platform Lifts', '/platform-lift-range' ),
 		array( 'Stairlift Removal', '/stairlift-removal-kent' ),

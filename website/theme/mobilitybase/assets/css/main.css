@@ -675,3 +675,4 @@ h1, h2, h3, h4 { letter-spacing: -.01em; }
 @media (max-width: 900px) and (min-width: 560px) {
 	.mb-hero__media.mb-slider { aspect-ratio: 4 / 3; }
 }
+.mb-compare__more{margin:14px 0 0;font-weight:700}.mb-compare__more a{color:var(--green-dark);text-decoration:none;display:inline-flex;align-items:center;gap:6px}.mb-compare__more a:hover{text-decoration:underline}
