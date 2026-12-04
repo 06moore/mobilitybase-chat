@@ -280,7 +280,7 @@ function mb_range_price( $slug, $short = false ) {
 	$new   = $p[ $keys[ $slug ][0] ];
 	$recon = $keys[ $slug ][1] ? ( $p[ $keys[ $slug ][1] ] ?? '' ) : '';
 	if ( $short ) {
-		return 'New from ' . $f( $new ) . ' + VAT' . "\n" . ( $recon ? 'Reconditioned from ' . $f( $recon ) . ' + VAT' : 'Reconditioned: not available' );
+		return 'New from ' . $f( $new ) . ' + VAT' . ( $recon ? "\nReconditioned from " . $f( $recon ) . ' + VAT' : '' );
 	}
 	return 'New from ' . $f( $new ) . ' fitted' . ( $recon ? ' · Reconditioned from ' . $f( $recon ) . ' (subject to stock)' : '' ) . ' · ex VAT';
 }
