@@ -143,7 +143,7 @@ $prices = mb_prices();
 					<p><span>Straight stairlift</span><strong>from £<?php echo esc_html( $prices['removal_straight'] ); ?></strong></p>
 					<p><span>Curved stairlift</span><strong>from £<?php echo esc_html( $prices['removal_curved'] ); ?></strong></p>
 				</div>
-				<p class="mb-small">Prices exclude VAT. Final price depends on access, type and location. Homelift and platform lift removals quoted individually.</p>
+				<p class="mb-small">Prices exclude VAT. Final price depends on access, type and location. Ceiling hoists £<?php echo esc_html( $prices['removal_hoist'] ); ?>, platform lifts from £<?php echo esc_html( $prices['removal_platform'] ); ?> and home lifts £<?php echo esc_html( number_format( $prices['removal_homelift'] ) ); ?> (+ VAT).</p>
 			<?php endif; ?>
 			<p class="mb-btnrow">
 				<a class="mb-btn" href="<?php echo esc_url( home_url( '/stairlift-removal-kent#quote' ) ); ?>">Get a removal quote</a>

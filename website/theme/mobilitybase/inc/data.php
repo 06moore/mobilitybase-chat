@@ -240,6 +240,9 @@ function mb_prices() {
 	return array(
 		'removal_straight' => 174,
 		'removal_curved'   => 270,
+		'removal_hoist'    => 360,   // ceiling hoist
+		'removal_platform' => 750,   // from: depends on the size of the lift
+		'removal_homelift' => 1500,  // through-floor home lift
 		'plan_from'        => 95,   // cheapest warranty & service plan per year
 		'service_oneoff'   => 95,   // one-off stairlift / hoist service
 		'callout'          => 140,  // stairlift / hoist call-out, office hours
@@ -372,8 +375,9 @@ function mb_landings() {
 			'form_title' => 'Book a survey',
 		),
 		'lift-removals' => array_merge( $removal, array(
-			'ticks' => array( 'Stairlifts, homelifts & platform lifts removed', 'Ideal for house sales & renovations', 'Equipment removed and disposed of properly' ),
-			'form'  => 'fields="name,phone,email,postcode,message" title="Lift removal quote" options="Straight stairlift|Curved stairlift|Homelift / through-floor lift|Platform lift|Other" options_label="What needs removing?" button="Get my removal quote"',
+			'ticks' => array( 'Stairlifts, home lifts, platform lifts & ceiling hoists removed', 'Ideal for house sales & renovations', 'Equipment removed and disposed of properly' ),
+			'price' => $p['removal_straight'] ? sprintf( 'Removals from £%s + VAT', $p['removal_straight'] ) : '',
+			'form'  => 'fields="name,phone,email,postcode,message" title="Lift removal quote" options="Straight stairlift|Curved stairlift|Ceiling hoist|Platform lift|Home lift / through-floor lift|Other" options_label="What needs removing?" button="Get my removal quote"',
 		) ),
 		'stairlift-removal-kent' => $removal,
 		'stairlift-installation-kent' => $install,
