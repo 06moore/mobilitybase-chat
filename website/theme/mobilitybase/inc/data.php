@@ -453,13 +453,13 @@ function mb_review_summary() {
  */
 function mb_hero_slides() {
 	return array(
-		array( 'install-synergy-stairlift-kent.webp', 'Straight stairlift installed by Mobilitybase in Dartford, Kent', 'Installed by Mobilitybase · Kent' ),
-		array( 'install-homelift-sussex.webp', 'Through-floor home lift installed by Mobilitybase in Kingston, London', 'Installed by Mobilitybase · London' ),
-		array( 'install-stairlift-tonbridge.webp', 'Curved stairlift installed by Mobilitybase in Tonbridge, Kent', 'Installed by Mobilitybase · Kent' ),
-		array( 'install-homelift-london.webp', 'Through-floor home lift installed by Mobilitybase in Putney, London', 'Installed by Mobilitybase · London' ),
-		array( 'install-platform-lift-tunbridge-wells.webp', 'Platform lift installed by Mobilitybase at a village hall in Tunbridge Wells, Kent', 'Installed by Mobilitybase · Kent' ),
-		array( 'install-flow-x-curved-stairlift.webp', 'Curved stairlift installed by Mobilitybase in Richmond, London', 'Installed by Mobilitybase · London' ),
-		array( 'install-savaria-k2-stairlift.webp', 'Straight stairlift installed by Mobilitybase in Romford, London', 'Installed by Mobilitybase · London' ),
-		array( 'install-stairlift-kent.webp', 'Straight stairlift installed by Mobilitybase in Dover, Kent', 'Installed by Mobilitybase · Kent' ),
+		array( 'install-synergy-stairlift-kent.webp', 'Straight stairlift installed by Mobilitybase in Dartford, Kent', 'Installed by Mobilitybase · Dartford' ),
+		array( 'install-homelift-sussex.webp', 'Through-floor home lift installed by Mobilitybase in Kingston, London', 'Installed by Mobilitybase · Kingston' ),
+		array( 'install-stairlift-tonbridge.webp', 'Curved stairlift installed by Mobilitybase in Tonbridge, Kent', 'Installed by Mobilitybase · Tonbridge' ),
+		array( 'install-homelift-london.webp', 'Through-floor home lift installed by Mobilitybase in Putney, London', 'Installed by Mobilitybase · Putney' ),
+		array( 'install-platform-lift-tunbridge-wells.webp', 'Platform lift installed by Mobilitybase at a village hall in Tunbridge Wells, Kent', 'Installed by Mobilitybase · Tunbridge Wells' ),
+		array( 'install-flow-x-curved-stairlift.webp', 'Curved stairlift installed by Mobilitybase in Richmond, London', 'Installed by Mobilitybase · Richmond' ),
+		array( 'install-savaria-k2-stairlift.webp', 'Straight stairlift installed by Mobilitybase in Romford, London', 'Installed by Mobilitybase · Romford' ),
+		array( 'install-stairlift-kent.webp', 'Straight stairlift installed by Mobilitybase in Dover, Kent', 'Installed by Mobilitybase · Dover' ),
 	);
 }
