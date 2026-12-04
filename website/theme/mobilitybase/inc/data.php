@@ -245,11 +245,13 @@ function mb_prices() {
 		'plan_from'        => 95,   // cheapest warranty & service plan per year
 		'service_oneoff'   => 95,   // one-off stairlift / hoist service
 		'callout'          => 140,  // stairlift / hoist call-out, office hours
-		'straight_from'    => 2300, // new straight stairlift, fitted
-		'curved_from'      => 4500,   // new curved stairlift, fitted
-		'recon_from'       => 1400, // reconditioned straight stairlift, fitted (subject to stock)
-		'homelift_from'    => 18500, // homelift, fitted (new only)
-		'platform_from'    => '',   // platform lift, fitted
+		'straight_from'    => 2300,  // new straight stairlift, fitted
+		'recon_from'       => 1400,  // reconditioned straight stairlift, fitted (subject to stock)
+		'curved_from'      => 4995,  // new curved stairlift, fitted
+		'curved_recon_from'=> 3995,  // reconditioned curved stairlift, fitted (subject to stock)
+		'homelift_from'    => 18500, // home lift, fitted (new only)
+		'platform_from'    => 11500, // platform lift, fitted (new only)
+		'hoist_from'       => 2450,  // ceiling hoist, fitted (new only)
 	);
 }
 
@@ -263,25 +265,24 @@ function mb_price( $key, $prefix = 'from £' ) {
  * $short = true gives the compact version used on cards.
  */
 function mb_range_price( $slug, $short = false ) {
-	$p = mb_prices();
-	$f = fn( $v ) => '£' . number_format_i18n( (float) $v );
-	switch ( $slug ) {
-		case 'straight-stairlift-range':
-			if ( ! $p['straight_from'] ) {
-				return '';
-			}
-			if ( $short ) {
-				return 'New from ' . $f( $p['straight_from'] ) . ' + VAT' . ( $p['recon_from'] ? "\nReconditioned from " . $f( $p['recon_from'] ) . ' + VAT' : '' );
-			}
-			return 'New from ' . $f( $p['straight_from'] ) . ' fitted' . ( $p['recon_from'] ? ' · Reconditioned from ' . $f( $p['recon_from'] ) . ' (subject to stock)' : '' ) . ' · ex VAT';
-		case 'curved-stairlift-range':
-			return $p['curved_from'] ? ( $short ? 'from ' : 'From ' ) . $f( $p['curved_from'] ) . ( $short ? ' + VAT' : ' fitted + VAT' ) : '';
-		case 'homelift-range':
-			return $p['homelift_from'] ? ( $short ? 'from ' : 'From ' ) . $f( $p['homelift_from'] ) . ( $short ? ' + VAT' : ' fitted + VAT' ) : '';
-		case 'platform-lift-range':
-			return $p['platform_from'] ? ( $short ? 'from ' : 'From ' ) . $f( $p['platform_from'] ) . ( $short ? ' + VAT' : ' fitted + VAT' ) : '';
+	$p    = mb_prices();
+	$f    = fn( $v ) => '£' . number_format_i18n( (float) $v );
+	$keys = array(
+		'straight-stairlift-range' => array( 'straight_from', 'recon_from' ),
+		'curved-stairlift-range'   => array( 'curved_from', 'curved_recon_from' ),
+		'homelift-range'           => array( 'homelift_from', '' ),
+		'platform-lift-range'      => array( 'platform_from', '' ),
+		'ceiling-hoist-range'      => array( 'hoist_from', '' ),
+	);
+	if ( ! isset( $keys[ $slug ] ) || empty( $p[ $keys[ $slug ][0] ] ) ) {
+		return '';
 	}
-	return '';
+	$new   = $p[ $keys[ $slug ][0] ];
+	$recon = $keys[ $slug ][1] ? ( $p[ $keys[ $slug ][1] ] ?? '' ) : '';
+	if ( $short ) {
+		return 'New from ' . $f( $new ) . ' + VAT' . "\n" . ( $recon ? 'Reconditioned from ' . $f( $recon ) . ' + VAT' : 'Reconditioned: not available' );
+	}
+	return 'New from ' . $f( $new ) . ' fitted' . ( $recon ? ' · Reconditioned from ' . $f( $recon ) . ' (subject to stock)' : '' ) . ' · ex VAT';
 }
 
 /** Brands we service (used on home page and servicing sections). */
