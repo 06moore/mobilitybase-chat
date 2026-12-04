@@ -6,9 +6,9 @@ I run Mobilitybase, a family-run stairlift and home lift company based in East P
 
 Servicing, repairs and removals matter too, because they bring people in. We are moving from Wix to WordPress and want the strongest possible SEO, so the new site ranks for private-customer searches across Kent, Sussex and London.
 
-I've attached:
-- **mobilitybase-review-round6.pdf**: the new home page design on desktop and on a phone, plus the menu dropdown and the service plan section. Each PDF page has a page number at the top right.
-- **site-pages-and-seo.txt**: every page and blog post on the new site, with its URL, SEO title and meta description, plus what technical SEO is already built in.
+I've attached one PDF (19 pages, each numbered at the top right):
+- **PDF pages 1 to 14:** the new home page design on desktop and on a phone, plus the menu dropdown and the service plan section.
+- **PDF pages 15 to 19:** every page and blog post on the new site, with its URL, SEO title and meta description, and what technical SEO is already built in.
 
 Please act as a senior web designer, conversion expert and UK local SEO specialist. Be blunt and specific. **Judge only what you can see in the attachments, and give the PDF page number for every point about the design.**
 
