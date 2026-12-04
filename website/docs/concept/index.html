@@ -125,6 +125,7 @@ a.more:hover{text-decoration:underline}
 .pl{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;margin-top:28px;align-items:stretch}
 .picks{display:grid;gap:10px;align-content:start}
 .picks p{font-weight:700;font-size:15px;color:var(--soft);margin-bottom:2px}
+.showing{font-weight:700;font-size:15px;color:var(--soft);margin:0 0 10px}.showing b{color:var(--gd)}
 .pick{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px 8px 8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:600 16px Figtree,system-ui,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
 .pick img{width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none}
 .pick::after{content:"›";margin-left:auto;font-size:22px;color:#9fb3a7}
@@ -335,9 +336,10 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
       <button class="pick" data-k="3" aria-pressed="false"><img src="71da667fc0a3418d.webp" alt="">Ceiling hoist</button>
     </div>
     <div>
+      <p class="showing">Prices shown for a <b id="plk">straight stairlift</b></p>
       <div class="plans" aria-live="polite">
-        <div class="plan"><h3>Bronze</h3><p class="for">An annual service, with weekday call-outs if something goes wrong.</p><div class="amt">£<span class="pp">95</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Weekday call-outs</li><li>Reduced rates on parts</li><li class="no">Evening &amp; weekend call-outs</li><li class="no">Parts and labour included</li></ul><a class="btn ghost" href="#contact">Choose Bronze</a></div>
-        <div class="plan"><h3>Silver</h3><p class="for">Priority breakdown cover, including evenings and weekends.</p><div class="amt">£<span class="pp">245</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Priority breakdown cover</li><li>Evening &amp; weekend call-outs</li><li>Reduced rates on parts</li><li class="no">Parts and labour included</li></ul><a class="btn ghost" href="#contact">Choose Silver</a></div>
+        <div class="plan"><h3>Bronze</h3><p class="for">An annual service, with weekday call-outs if something goes wrong.</p><div class="amt">£<span class="pp">95</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Weekday call-outs only</li><li>Reduced rates on parts</li></ul><a class="btn ghost" href="#contact">Choose Bronze</a></div>
+        <div class="plan"><h3>Silver</h3><p class="for">Priority breakdown cover, including evenings and weekends.</p><div class="amt">£<span class="pp">245</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Priority breakdown cover</li><li>Evening &amp; weekend call-outs</li><li>Reduced rates on parts</li></ul><a class="btn ghost" href="#contact">Choose Silver</a></div>
         <div class="plan best"><span class="flag">Most complete</span><h3>Gold</h3><p class="for">Our fullest cover, with parts and labour included.</p><div class="amt">£<span class="pp">345</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Priority breakdown cover</li><li>Evening &amp; weekend call-outs</li><li>Parts and labour included</li><li>Unlimited call-outs</li></ul><a class="btn" href="#contact">Choose Gold</a></div>
       </div>
       <p class="plannote"><b style="color:var(--ink)">New customers:</b> before your plan starts we carry out an initial service and safety check. This is charged separately, from £95 + VAT. Platform lifts are covered by service contracts, priced after a visit.</p>
@@ -351,7 +353,7 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
   <div class="how">
     <div class="step"><div class="num">1</div><h3>Get in touch</h3><p>Tell us about your stairs, your home or your existing lift. We'll call back at a time that suits you.</p></div>
     <div class="step"><div class="num">2</div><h3>Free home survey</h3><p>One of our engineers visits, measures up and talks you through the options.</p></div>
-    <div class="step"><div class="num">3</div><h3>Clear written quote</h3><p>Costs explained in writing, with time to think it over. No pressure and no obligation.</p></div>
+    <div class="step"><div class="num">3</div><h3>Clear written quote</h3><p>Costs explained in writing, so you can talk it over with family. No pushy sales and no obligation.</p></div>
     <div class="step"><div class="num">4</div><h3>Fitted &amp; looked after</h3><p>Installed by our own DBS-checked, fully insured engineers. Every lift comes with 1 year of Gold cover.</p></div>
   </div>
   <div class="incl"><span>Fitted by our own engineers</span><span>1 year of Gold cover</span><span>Shown how to use it</span><span>Servicing and repairs after</span></div>
@@ -435,7 +437,7 @@ const bg=document.getElementById('bg'),mob=document.getElementById('mob');
 bg.onclick=()=>{const o=mob.classList.toggle('open');bg.setAttribute('aria-expanded',o);};
 mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mob.classList.remove('open');bg.setAttribute('aria-expanded','false');}));
 const PR=[[95,245,345],[95,345,445],[145,645,795],[95,345,445]],picks=[...document.querySelectorAll('.pick')],pp=[...document.querySelectorAll('.pp')];
-const pick=b=>{picks.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});PR[+b.dataset.k].forEach((v,i)=>pp[i].textContent=v);};
+const pick=b=>{picks.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});PR[+b.dataset.k].forEach((v,i)=>pp[i].textContent=v);document.getElementById('plk').textContent=b.textContent.trim().toLowerCase();};
 picks.forEach(b=>{b.addEventListener('mouseenter',()=>pick(b));b.addEventListener('click',()=>pick(b));b.addEventListener('focus',()=>pick(b));});
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});
 }

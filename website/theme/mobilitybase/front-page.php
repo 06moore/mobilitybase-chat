@@ -8,7 +8,7 @@ $prices = mb_prices();
 ?>
 <section class="mb-hero">
 	<div class="mb-hero__text">
-		<h1 class="mb-hero__title">Stairlifts &amp; Home Lifts Across Kent &amp; London <span class="mb-hero__titlesub">Supplied, installed &amp; looked after</span></h1>
+		<h1 class="mb-hero__title">Stairlifts &amp; Home Lifts Across Kent, Sussex &amp; London <span class="mb-hero__titlesub">Supplied, installed &amp; looked after</span></h1>
 		<p class="mb-hero__lead">Expert advice, professional installation and ongoing support from your local family-run team. Every new lift starts with a <strong>free home survey and a written quote</strong>. Already have a lift and need a service plan? We can help with that too.</p>
 		<p class="mb-hero__ctas">
 			<a class="mb-btn" href="<?php echo esc_url( home_url( '/book-your-visit' ) ); ?>">Book a Free Home Survey</a>
@@ -164,7 +164,7 @@ $prices = mb_prices();
 			<div class="mb-feature">
 				<?php echo mb_icon( 'pin' ); // phpcs:ignore ?>
 				<h3>Local coverage &amp; reliability</h3>
-				<p>Covering Kent, London and the South East, our engineers carry out installations, servicing and repairs close to home.</p>
+				<p>Covering Kent, Sussex and London, our engineers carry out installations, servicing and repairs close to home.</p>
 			</div>
 			<div class="mb-feature">
 				<?php echo mb_icon( 'pound' ); // phpcs:ignore ?>
@@ -198,7 +198,7 @@ $prices = mb_prices();
 		<div>
 			<p class="mb-eyebrow">About Mobilitybase</p>
 			<h2>A family-run lift company you can rely on</h2>
-			<p>Mobilitybase was set up in <?php echo esc_html( mb_biz( 'founded' ) ); ?> and supplies, installs, services and removes stairlifts, home lifts, platform lifts and ceiling hoists across Kent, London and the South East.</p>
+			<p>Mobilitybase was set up in <?php echo esc_html( mb_biz( 'founded' ) ); ?> and supplies, installs, services and removes stairlifts, home lifts, platform lifts and ceiling hoists across Kent, Sussex and London.</p>
 			<p>We’re an independent team of engineers who look after the whole job, from your free home survey through to installation and years of servicing afterwards.</p>
 			<p class="mb-btnrow"><a class="mb-btn" href="<?php echo esc_url( home_url( '/book-your-visit' ) ); ?>">Book a free home survey</a> <a class="mb-btn mb-btn--outline" href="<?php echo esc_url( home_url( '/about-us' ) ); ?>">More about us</a></p>
 		</div>

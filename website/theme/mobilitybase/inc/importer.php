@@ -33,7 +33,7 @@ function mb_import( $force = false, $log = null ) {
 
 	// ---- site settings
 	update_option( 'blogname', 'Mobilitybase' );
-	update_option( 'blogdescription', 'Stairlifts, home lifts & platform lifts — Kent & London' );
+	update_option( 'blogdescription', 'Stairlifts, home lifts & platform lifts — Kent, Sussex & London' );
 	update_option( 'timezone_string', 'Europe/London' );
 	update_option( 'date_format', 'j F Y' );
 	update_option( 'default_comment_status', 'closed' );
@@ -87,6 +87,11 @@ function mb_import( $force = false, $log = null ) {
 		update_post_meta( $id, '_mb_seo_desc', $pg['seo_desc'] );
 		update_post_meta( $id, '_mb_template', $pg['template'] );
 		update_post_meta( $id, '_mb_h1', $pg['h1'] );
+		if ( ! empty( $pg['noindex'] ) ) {
+			update_post_meta( $id, '_mb_noindex', '1' );
+		} else {
+			delete_post_meta( $id, '_mb_noindex' );
+		}
 		if ( ! empty( $pg['schema'] ) ) {
 			update_post_meta( $id, '_mb_schema', wp_slash( wp_json_encode( $pg['schema'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) );
 		}

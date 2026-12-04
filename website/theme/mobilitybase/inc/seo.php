@@ -22,7 +22,7 @@ function mb_seo_title() {
 			return $t;
 		}
 		if ( is_front_page() ) {
-			return 'Stairlifts & Home Lifts Kent & London | Mobilitybase';
+			return 'Stairlifts & Home Lifts Kent, Sussex & London | Mobilitybase';
 		}
 		return single_post_title( '', false ) . ' | Mobilitybase';
 	}
@@ -56,7 +56,7 @@ function mb_seo_desc() {
 		$d = get_post_meta( (int) get_option( 'page_for_posts' ), '_mb_seo_desc', true );
 		return $d ?: 'Practical advice on stairlifts, home lifts and platform lifts from the Mobilitybase engineers — costs, fault codes, servicing and more.';
 	}
-	return 'Stairlifts, home lifts, platform lifts and ceiling hoists supplied, installed, serviced and repaired across Kent, London and the South East.';
+	return 'Stairlifts, home lifts, platform lifts and ceiling hoists supplied, installed, serviced and repaired across Kent, Sussex and London.';
 }
 
 function mb_canonical() {
@@ -151,7 +151,7 @@ add_action( 'wp_head', function () {
 		'url'                       => home_url( '/' ),
 		'logo'                      => MB_URI . '/assets/img/logo.png',
 		'image'                     => mb_biz_image(),
-		'description'               => 'Stairlifts, home lifts, platform lifts and ceiling hoists supplied, installed, serviced and repaired across Kent, London and the South East.',
+		'description'               => 'Stairlifts, home lifts, platform lifts and ceiling hoists supplied, installed, serviced and repaired across Kent, Sussex and London.',
 		'telephone'                 => $b['phone'],
 		'email'                     => $b['email'],
 		'foundingDate'              => $b['founded'],
@@ -242,7 +242,7 @@ add_action( 'wp_head', function () {
 			'@type'    => 'Service',
 			'name'     => $w['label'] . ' warranty & service plans',
 			'provider' => array( '@id' => $org ),
-			'areaServed' => 'Kent, London and the South East',
+			'areaServed' => 'Kent, Sussex and London',
 			'offers'   => array_values( array_map( fn( $p ) => array(
 				'@type'         => 'Offer',
 				'name'          => $p['name'] . ' plan',
@@ -253,6 +253,28 @@ add_action( 'wp_head', function () {
 	}
 
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+
+	// FAQPage schema built from the FAQ lists in the page itself, unless
+	// the page already carries hand-written FAQ schema.
+	if ( is_singular() ) {
+		$extra_raw = (string) get_post_meta( get_queried_object_id(), '_mb_schema', true );
+		if ( false === strpos( $extra_raw, 'FAQPage' ) ) {
+			$faqs = mb_faq_items( (string) get_post_field( 'post_content', get_queried_object_id() ) );
+			if ( $faqs ) {
+				echo '<script type="application/ld+json">' . wp_json_encode( array(
+					'@context'   => 'https://schema.org',
+					'@type'      => 'FAQPage',
+					'mainEntity' => array_map( function ( $f ) {
+						return array(
+							'@type'          => 'Question',
+							'name'           => $f[0],
+							'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f[1] ),
+						);
+					}, $faqs ),
+				), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+			}
+		}
+	}
 
 	// Hand-written schema carried over from the old site (FAQ, HowTo, etc.).
 	if ( is_singular() ) {
@@ -316,3 +338,23 @@ add_action( 'init', function () {
 add_filter( 'redirect_canonical', function ( $redirect, $requested ) {
 	return str_ends_with( wp_parse_url( $requested, PHP_URL_PATH ) ?? '', '/sitemap.xml' ) ? false : $redirect;
 }, 10, 2 );
+
+/**
+ * Question/answer pairs from <details class="mb-faq"> blocks in page content.
+ *
+ * @return array<int, array{0:string,1:string}>
+ */
+function mb_faq_items( $html ) {
+	$out = array();
+	if ( ! preg_match_all( '#<details class="mb-faq">\s*<summary>(.*?)</summary>(.*?)</details>#s', $html, $m, PREG_SET_ORDER ) ) {
+		return $out;
+	}
+	foreach ( $m as $row ) {
+		$q = trim( wp_strip_all_tags( $row[1] ) );
+		$a = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $row[2] ) ) );
+		if ( $q && $a ) {
+			$out[] = array( html_entity_decode( $q, ENT_QUOTES, 'UTF-8' ), html_entity_decode( $a, ENT_QUOTES, 'UTF-8' ) );
+		}
+	}
+	return $out;
+}

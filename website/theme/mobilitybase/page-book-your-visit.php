@@ -19,7 +19,7 @@ get_header();
 				<p>This applies to Gold and Silver warranty cover only.</p>
 			</div>
 			<ul class="mb-ticks">
-				<li>Free home surveys across Kent, London &amp; the South East</li>
+				<li>Free home surveys across Kent, Sussex &amp; London</li>
 				<li>Clear, no-obligation quotes — no hidden costs</li>
 				<li>Engineers who survey, install and service themselves</li>
 			</ul>

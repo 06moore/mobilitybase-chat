@@ -195,7 +195,7 @@ function mb_warranties() {
 		}
 		return array(
 			'label' => $label,
-			'h1'    => strtoupper( $label ) . ' WARRANTY PLANS',
+			'h1'    => $label . ' Service Plans',
 			'intro' => "Choose from our warranty pricing plans designed specifically for {$lower}. Select a plan below to view the available options and submit an enquiry.",
 			'plans' => $plans,
 			'notes' => $notes,

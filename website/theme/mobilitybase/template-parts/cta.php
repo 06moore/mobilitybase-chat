@@ -2,7 +2,7 @@
 	<div class="mb-wrap mb-ctaband__inner">
 		<div>
 			<h2>Talk to a Mobilitybase engineer</h2>
-			<p>Free, no-obligation home surveys across Kent, London and the South East.</p>
+			<p>Free, no-obligation home surveys across Kent, Sussex and London.</p>
 		</div>
 		<p class="mb-ctaband__btns">
 			<a class="mb-btn mb-btn--white" href="<?php echo esc_url( home_url( '/book-your-visit' ) ); ?>">Book a free survey</a>

@@ -67,6 +67,7 @@ function mb_footer_services() {
 		array( 'Platform Lifts', '/platform-lift-range' ),
 		array( 'Stairlift Removal', '/stairlift-removal-kent' ),
 		array( 'LOLER Examinations', '/loler-examinations' ),
+		array( 'VAT Relief on Lifts', '/vat-relief-stairlifts-home-lifts' ),
 	);
 }
 

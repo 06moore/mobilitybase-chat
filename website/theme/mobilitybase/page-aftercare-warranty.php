@@ -11,7 +11,7 @@ $from = mb_prices()['plan_from'];
 		<div class="mb-lochero__text">
 			<?php if ( $from ) : ?><p class="mb-pricebadge">Plans from £<?php echo esc_html( $from ); ?> a year + VAT</p><?php endif; ?>
 			<h1>Warranty &amp; Service Plans for Your Lift</h1>
-			<p class="mb-lead">Stairlifts, homelifts and ceiling hoists across Kent, London and the South East. <strong>Already have a lift and need a service plan?</strong> Choose the cover that suits you.</p>
+			<p class="mb-lead">Stairlifts, homelifts and ceiling hoists across Kent, Sussex and London. <strong>Already have a lift and need a service plan?</strong> Choose the cover that suits you.</p>
 			<ul class="mb-ticks">
 				<li>Annual service included in every plan</li>
 				<li>Priority 24/7 breakdown cover on Silver &amp; Gold</li>
