@@ -19,7 +19,7 @@ if ( 'removal' === $type ) {
 <section class="mb-section mb-section--grey mb-areas">
 	<div class="mb-wrap">
 		<h2 class="mb-title">Areas we cover</h2>
-		<p class="mb-section__intro">We’re based in East Peckham, near Tonbridge, and our engineers carry out installations, servicing, repairs and removals across Kent, Sussex and London. If your town isn’t listed, we almost certainly still cover it.</p>
+		<p class="mb-section__intro">We’re based in East Peckham, near Tonbridge, and we carry out installations, servicing, repairs and removals across Kent, Sussex and London. If your town isn’t listed, we almost certainly still cover it.</p>
 		<?php if ( count( $groups ) > 1 ) : ?>
 			<ul class="mb-towns">
 				<?php foreach ( mb_towns() as $town_slug => $town ) :

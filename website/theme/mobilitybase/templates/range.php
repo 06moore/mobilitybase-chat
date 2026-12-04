@@ -20,7 +20,7 @@ $cat   = mb_products()[ $slug ]['name'] ?? '';
 			<ul class="mb-included__list">
 				<li><?php echo mb_icon( 'pin' ); // phpcs:ignore ?><span><strong>Free home survey</strong> No obligation — we measure up and talk you through the options.</span></li>
 				<li><?php echo mb_icon( 'pound' ); // phpcs:ignore ?><span><strong>Written quote</strong> Your price in writing before anything is ordered.</span></li>
-				<li><?php echo mb_icon( 'wrench' ); // phpcs:ignore ?><span><strong>Fitted by our own engineers</strong> DBS-checked and fully insured.</span></li>
+				<li><?php echo mb_icon( 'wrench' ); // phpcs:ignore ?><span><strong>Professionally fitted</strong> Fully insured, with 1 year of Gold cover.</span></li>
 				<li><?php echo mb_icon( 'shield' ); // phpcs:ignore ?><span><strong>1 year of Gold cover</strong> Priority breakdown cover, parts and labour included. Then optional service plans.</span></li>
 			</ul>
 		</div>

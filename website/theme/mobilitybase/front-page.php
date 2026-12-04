@@ -95,7 +95,7 @@ $prices = mb_prices();
 		<ol class="mb-steps">
 			<li><strong>Free home survey</strong><span>An engineer measures up, listens to what you need and talks you through the options.</span></li>
 			<li><strong>Clear quote</strong><span>A written quote that explains your options, with no hidden costs.</span></li>
-			<li><strong>Installation &amp; aftercare</strong><span>Fitted by our own DBS-checked engineers with 1 year of Gold cover included, then serviced and supported for years to come.</span></li>
+			<li><strong>Installation &amp; aftercare</strong><span>Professionally fitted, with 1 year of Gold cover included, then serviced and supported for years to come.</span></li>
 		</ol>
 		<p class="mb-center"><a class="mb-btn" href="<?php echo esc_url( home_url( '/book-your-visit' ) ); ?>">Book your free survey</a></p>
 	</div>
@@ -164,7 +164,7 @@ $prices = mb_prices();
 			<div class="mb-feature">
 				<?php echo mb_icon( 'pin' ); // phpcs:ignore ?>
 				<h3>Local coverage &amp; reliability</h3>
-				<p>Covering Kent, Sussex and London, our engineers carry out installations, servicing and repairs close to home.</p>
+				<p>Covering Kent, Sussex and London, we carry out installations, servicing and repairs close to home.</p>
 			</div>
 			<div class="mb-feature">
 				<?php echo mb_icon( 'pound' ); // phpcs:ignore ?>

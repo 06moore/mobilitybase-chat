@@ -49,7 +49,7 @@ function mb_ranges() {
 		'straight-stairlift-range' => array(
 			'h1'     => 'Straight Stairlifts Supplied & Installed',
 			'intro'  => 'Select the straight stairlift you’re interested in below and send us your enquiry. One of our team will review the information and contact you to arrange a survey or answer any questions.',
-			'install' => array( 'install-stairlift-kent.webp', 'Straight stairlift installed by Mobilitybase in Kent', 'Straight stairlift fitted by our engineers in a home in Kent.' ),
+			'install' => array( 'install-stairlift-kent.webp', 'Straight stairlift installed by Mobilitybase in Kent', 'Straight stairlift fitted by Mobilitybase in a home in Kent.' ),
 			'models' => array(
 				array( 'HomeGlide', 'd0215bb86f4a4021.webp', 'Access HomeGlide straight stairlift', array(
 					'The Access HomeGlide is a compact, easy-to-use straight stairlift that fits neatly onto your staircase. It provides a smooth and secure ride, helping you move safely and confidently around your home.',
@@ -68,7 +68,7 @@ function mb_ranges() {
 				'title' => 'New or reconditioned: which is right for you?',
 				'cols'  => array(
 					array( 'New stairlift', 'From £2,300 + VAT, fully fitted', array( 'A brand-new lift and rail', 'Choose from our current models', '1 year of Gold cover included', 'Optional service plans afterwards' ) ),
-					array( 'Reconditioned stairlift', 'From £1,400 + VAT, fully fitted', array( 'New batteries, worn parts replaced and safety-tested', 'Fitted by our own engineers', '1 year of Gold cover included', 'Subject to stock: we’ll tell you at your survey if one will suit your stairs' ), array( 'More about reconditioned stairlifts', '/reconditioned-stairlifts-kent' ) ),
+					array( 'Reconditioned stairlift', 'From £1,400 + VAT, fully fitted', array( 'New batteries, worn parts replaced and safety-tested', 'Professionally fitted', '1 year of Gold cover included', 'Subject to stock: we’ll tell you at your survey if one will suit your stairs' ), array( 'More about reconditioned stairlifts', '/reconditioned-stairlifts-kent' ) ),
 				),
 				'note'  => 'Reconditioned is a sensible choice when budget matters or the lift may only be needed for a while. Either way, you get the same survey, installation and aftercare.',
 			),
@@ -99,7 +99,7 @@ function mb_ranges() {
 		'homelift-range'           => array(
 			'h1'     => 'Home Lifts Supplied & Installed',
 			'intro'  => 'Select the home lift you’re interested in below and send us your enquiry. One of our team will review the information and contact you to discuss your requirements, answer any questions, or arrange a survey if needed.',
-			'install' => array( 'install-homelift-sussex.webp', 'Through-floor home lift installed by Mobilitybase in Sussex', 'Through-floor home lift fitted by our engineers in a home in Sussex.' ),
+			'install' => array( 'install-homelift-sussex.webp', 'Through-floor home lift installed by Mobilitybase in Sussex', 'Through-floor home lift fitted by Mobilitybase in a home in Sussex.' ),
 			'models' => array(
 				array( 'Pollock Residential', '12382f7f0c994f6c.webp', 'Pollock home lift installed in living room', array(
 					'The Pollock Residential Lift provides a safe and convenient way to travel between floors in your home. Designed with comfort and reliability in mind, it offers smooth and quiet operation while blending neatly into your living space.',
@@ -317,7 +317,7 @@ function mb_landings() {
 		'form_title' => 'Get a free removal quote',
 	);
 	$install  = array(
-		'ticks' => array( 'Straight, curved & reconditioned stairlifts', 'Free, no-obligation home survey', '1 year of Gold cover with every lift', 'Installed by our own DBS-checked engineers' ),
+		'ticks' => array( 'Straight, curved & reconditioned stairlifts', 'Free, no-obligation home survey', '1 year of Gold cover with every lift', 'Professionally installed and fully insured' ),
 		'price' => $p['recon_from'] ? sprintf( 'Reconditioned from £%s · New from £%s (+ VAT)', number_format( $p['recon_from'] ), number_format( $p['straight_from'] ) ) : '',
 		'form'  => 'fields="name,phone,email,postcode,message" title="Stairlift survey request" options="Straight stairlift|Curved stairlift|Not sure / Need advice" options_label="What type of stairs do you have?" button="Book my free survey"',
 		'form_title' => 'Book a free home survey',
@@ -351,7 +351,7 @@ function mb_landings() {
 			'form_title' => 'Book a stairlift service',
 		),
 		'reconditioned-stairlifts-kent' => array(
-			'ticks' => array( 'New batteries and worn parts replaced', 'Safety-tested before it is fitted', '1 year of Gold cover included', 'Fitted by our own DBS-checked engineers' ),
+			'ticks' => array( 'New batteries and worn parts replaced', 'Safety-tested before it is fitted', '1 year of Gold cover included', 'Professionally fitted and fully insured' ),
 			'price' => $p['recon_from'] ? sprintf( 'Reconditioned from £%s + VAT, fully fitted', number_format( $p['recon_from'] ) ) : '',
 			'form'  => 'fields="name,phone,email,postcode,message" title="Reconditioned stairlift enquiry" options="Straight stairs|Curved stairs|Not sure" options_label="What type of stairs do you have?" button="Book my free survey"',
 			'form_title' => 'Book a free home survey',
