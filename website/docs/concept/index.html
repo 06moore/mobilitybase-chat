@@ -179,15 +179,21 @@ a.more:hover{text-decoration:underline}
 
 /* removals band */
 .removal{background:var(--g);color:#fff}
-.removal .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 32px;align-items:center}
-.removal h2{font-size:clamp(28px,3vw,38px)}
-.removal p{margin-top:8px;color:#e4f7ec}
-.rprices{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.rprices div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;white-space:nowrap}
-.rprices b{display:block;font-size:30px;font-weight:800;line-height:1.1}
-@media(max-width:900px){.rprices{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.rprices{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.rprices small{display:block;font-size:14px;color:#e4f7ec}
+.removal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;align-items:center}
+.removal h2{font-size:clamp(28px,3vw,40px)}
+.removal p{margin-top:10px;color:#e4f7ec;max-width:46ch}
+.rticks{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
+.rticks li{display:flex;gap:10px;align-items:center;font-weight:600}
+.rticks li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%2313aa59' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.rcard{background:#fff;color:var(--ink);border-radius:20px;padding:10px 28px 18px;box-shadow:0 18px 40px rgba(6,60,32,.25)}
+.rcard h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:16px 0 6px}
+.rrow{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rrow span{font-weight:700;font-size:18px}
+.rrow i{flex:1;border-bottom:2px dotted #cfdcd4;transform:translateY(-4px)}
+.rrow b{font-size:26px;font-weight:800;color:var(--gd);white-space:nowrap}
+.rrow b small{font-size:13px;font-weight:600;color:var(--soft);margin-right:4px}
+.rrow b em{font-style:normal;font-size:14px;font-weight:600;color:var(--soft);margin-left:3px}
+.rcard .rnote{font-size:13px;color:var(--soft);margin-top:6px;max-width:none}
 
 /* contact (kept) */
 .contact-band{background:var(--tint)}
@@ -197,6 +203,12 @@ a.more:hover{text-decoration:underline}
 form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;box-shadow:0 10px 30px rgba(13,36,25,.08)}
 label{font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
 .full{grid-column:1/-1}
+.pref{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pref legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.pref{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pref legend{grid-column:1/-1}
+.pref label{flex-direction:row;align-items:center;justify-content:center;gap:8px;border:1.5px solid #b9c9bf;border-radius:10px;padding:11px 10px;cursor:pointer;font-size:15px}
+.pref label:has(input:checked){border-color:var(--g);background:var(--tint);color:var(--gd)}
+.pref input{width:auto;accent-color:var(--g);margin:0}
 input,select,textarea{font:16px Figtree,system-ui,sans-serif;padding:12px 14px;border:1.5px solid #b9c9bf;border-radius:10px;width:100%;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:3px solid #9fdcbb;border-color:var(--g)}
 .reassure{grid-column:1/-1;font-size:14px;color:var(--soft);text-align:center}
@@ -222,7 +234,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 @media(max-width:1180px){.range{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1200px){.nav{gap:20px;padding-inline:24px}.brand img{height:66px}.brand span{font-size:18px}.menu>li>a{padding:10px 10px;font-size:15px}}
-@media(max-width:1060px){.nav{gap:10px;padding-inline:16px}.brand img{height:50px}.brand span{font-size:15px}.menu{gap:0}.menu>li>a{padding:10px 6px;font-size:14px}
+@media(max-width:1060px){.removal .wrap{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:36px}.nav{gap:10px;padding-inline:16px}.brand img{height:50px}.brand span{font-size:15px}.menu{gap:0}.menu>li>a{padding:10px 6px;font-size:14px}
 .pl{grid-template-columns:minmax(0,1fr)}.picks{grid-template-columns:repeat(4,minmax(0,1fr))}.picks p{grid-column:1/-1}.pick::after{display:none}
 .trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}.ti:nth-child(3){border-left:0;padding-left:0}
 
@@ -242,7 +254,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 .pick{font-size:15px;padding-right:8px}.pick img{width:40px;height:40px}.plan li.no{display:none}.plan{padding:18px}
 .how{grid-template-columns:minmax(0,1fr)}.step{text-align:left;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px}.step .num{margin:0;grid-row:span 2}
 .vatbox{align-items:flex-start}
-.removal .wrap{grid-template-columns:minmax(0,1fr)}.removal .btn{width:100%;grid-row:3}
+.removal .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.removal .btn{width:100%}.rcard{padding:6px 18px 14px}.rrow span{font-size:16px}.rrow b{font-size:22px}
 form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
 .fcols{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.sld,.lift,.sub{transition:none}}
@@ -380,26 +392,35 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
 </div></section>
 
 <section class="band removal" id="removals"><div class="wrap">
-  <div><h2>Need a lift removed?</h2><p>Stairlifts, ceiling hoists, platform lifts and home lifts taken out safely and tidily, at a time that suits the family.</p></div>
-  <div class="rprices"><div><small>Straight stairlift</small><b>£174</b><small>from, + VAT</small></div><div><small>Curved stairlift</small><b>£270</b><small>from, + VAT</small></div><div><small>Ceiling hoist</small><b>£360</b><small>+ VAT</small></div><div><small>Platform lift</small><b>£750</b><small>from, + VAT</small></div><div><small>Home lift</small><b>£1,500</b><small>+ VAT</small></div></div>
-  <a class="btn white" href="#contact">Book a removal</a>
+  <div><h2>Need a lift removed?</h2><p>Stairlifts, ceiling hoists, home lifts and platform lifts taken out safely and tidily, at a time that suits the family.</p>
+    <ul class="rticks"><li>Lift, rail and fixings taken away</li><li>Price confirmed before we book</li><li>Equipment disposed of properly</li></ul>
+    <a class="btn white" href="#contact">Book a removal</a></div>
+  <div class="rcard"><h3>Removal prices</h3>
+    <div class="rrow"><span>Straight stairlift</span><i></i><b><small>from</small>£174</b></div>
+    <div class="rrow"><span>Curved stairlift</span><i></i><b><small>from</small>£270</b></div>
+    <div class="rrow"><span>Ceiling hoist</span><i></i><b>£360</b></div>
+    <div class="rrow"><span>Home lift</span><i></i><b>£1,500</b></div>
+    <div class="rrow"><span>Platform lift</span><i></i><b>POA</b></div>
+    <p class="rnote">All prices + VAT. Platform lift prices depend on the size of the lift.</p>
+  </div>
 </div></section>
 
 <section class="band contact-band" id="contact"><div class="wrap contact">
   <div>
     <h2>Book your free home survey</h2>
-    <p class="lead">Send the form and a member of our Kent team will call you back at your chosen time. Rather talk now? Call <b style="color:var(--ink);white-space:nowrap">0208 936 3060</b>.</p>
+    <p class="lead">Send the form and a member of our Kent team will get back to you by phone or email, whichever you prefer. Rather talk now? Call <b style="color:var(--ink);white-space:nowrap">0208 936 3060</b>.</p>
     <p style="margin-top:24px;font-weight:700">Based in East Peckham, covering:</p>
     <div class="areas"><span>Kent</span><span>Sussex</span><span>London</span><span>Tonbridge</span><span>Maidstone</span><span>Sevenoaks</span><span>Tunbridge Wells</span><span>Crawley</span><span>Dartford</span></div>
   </div>
   <form id="f">
     <label>Your name<input id="nm" required autocomplete="name"></label>
     <label>Phone number<input id="tel" type="tel" required autocomplete="tel"></label>
+    <label class="full">Email address<input id="em" type="email" autocomplete="email"></label>
     <label class="full">What do you need?<select id="nd"><option>A new or reconditioned stairlift</option><option>A home lift</option><option>A service plan for my lift</option><option>A repair</option><option>A stairlift removal</option></select></label>
     <label>Postcode<input id="pc" autocomplete="postal-code"></label>
-    <label>Best time to call<select id="tm"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+    <fieldset class="pref"><legend>How should we get back to you?</legend><label><input type="radio" name="pref" value="call" checked>Phone call</label><label><input type="radio" name="pref" value="email">Email</label></fieldset>
     <label class="full">Anything else? (optional)<textarea id="ms" rows="3"></textarea></label>
-    <button class="btn full pill" type="submit">Request my call back</button>
+    <button class="btn full pill" type="submit">Send my enquiry</button>
     <div class="ok" id="ok" hidden>This is a design concept, so nothing was sent. On the real site this goes straight to the office.</div>
   </form>
 </div></section>
@@ -439,6 +460,8 @@ mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mob.classLi
 const PR=[[95,245,345],[95,345,445],[145,645,795],[95,345,445]],picks=[...document.querySelectorAll('.pick')],pp=[...document.querySelectorAll('.pp')];
 const pick=b=>{picks.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});PR[+b.dataset.k].forEach((v,i)=>pp[i].textContent=v);document.getElementById('plk').textContent=b.textContent.trim().toLowerCase();};
 picks.forEach(b=>{b.addEventListener('mouseenter',()=>pick(b));b.addEventListener('click',()=>pick(b));b.addEventListener('focus',()=>pick(b));});
+const tel=document.getElementById('tel'),em=document.getElementById('em');
+document.querySelectorAll('input[name=pref]').forEach(r=>r.addEventListener('change',()=>{const byEmail=r.value==='email'&&r.checked;em.required=byEmail;tel.required=!byEmail;}));
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});
 }
 </script>

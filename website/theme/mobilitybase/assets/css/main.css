@@ -676,3 +676,9 @@ h1, h2, h3, h4 { letter-spacing: -.01em; }
 	.mb-hero__media.mb-slider { aspect-ratio: 4 / 3; }
 }
 .mb-compare__more{margin:14px 0 0;font-weight:700}.mb-compare__more a{color:var(--green-dark);text-decoration:none;display:inline-flex;align-items:center;gap:6px}.mb-compare__more a:hover{text-decoration:underline}
+
+/* "How should we get back to you?" — two side-by-side choices */
+.mb-field--pref { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mb-field--pref legend { grid-column: 1 / -1; }
+.mb-field--pref label { justify-content: center; border: 1px solid #8a8a8a; border-radius: 2px; padding: 11px 10px; min-height: 46px; cursor: pointer; font-weight: 600; }
+.mb-field--pref label:has(input:checked) { border-color: var(--green); background: #eef8f2; outline: 2px solid var(--green); outline-offset: -2px; }

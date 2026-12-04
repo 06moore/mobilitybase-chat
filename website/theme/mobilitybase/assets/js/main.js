@@ -98,6 +98,27 @@
 		var existing = form.querySelector('.mb-form__msg');
 		if (existing) existing.focus();
 
+		// "How should we get back to you?": the chosen method's field is required.
+		var pref = form.querySelector('[data-mb-pref]');
+		if (pref) {
+			var tel = form.querySelector('input[type="tel"]');
+			var mail = form.querySelector('input[type="email"]');
+			var star = function (f, on) {
+				var l = form.querySelector('label[for="' + f.id + '"]');
+				var s = l && l.querySelector('.mb-req');
+				if (on && !s) { s = document.createElement('span'); s.className = 'mb-req'; s.setAttribute('aria-hidden', 'true'); s.textContent = '*'; l.appendChild(document.createTextNode(' ')); l.appendChild(s); }
+				if (!on && s) { s.previousSibling && s.previousSibling.nodeType === 3 && s.previousSibling.remove(); s.remove(); setError(f, ''); }
+			};
+			var sync = function () {
+				var c = pref.querySelector('input:checked');
+				var byEmail = c && c.value === 'Email';
+				tel.required = !byEmail; mail.required = byEmail;
+				star(tel, !byEmail); star(mail, byEmail);
+			};
+			pref.addEventListener('change', sync);
+			sync();
+		}
+
 		form.addEventListener('submit', function (e) {
 			var firstBad = null;
 			form.querySelectorAll('input, textarea').forEach(function (f) {

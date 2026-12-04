@@ -241,7 +241,6 @@ function mb_prices() {
 		'removal_straight' => 174,
 		'removal_curved'   => 270,
 		'removal_hoist'    => 360,   // ceiling hoist
-		'removal_platform' => 750,   // from: depends on the size of the lift
 		'removal_homelift' => 1500,  // through-floor home lift
 		'plan_from'        => 95,   // cheapest warranty & service plan per year
 		'service_oneoff'   => 95,   // one-off stairlift / hoist service
