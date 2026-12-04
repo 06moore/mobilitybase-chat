@@ -54,6 +54,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .quick{display:none;flex-wrap:wrap;gap:4px 20px;padding:0 max(5vw,16px) 12px}
 .quick a{flex:none;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;color:#222}
 .quick a:hover{color:var(--g)}
+.callbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(13,36,25,.1)}
+.callbar a{flex:1;min-height:48px;font-size:16px;padding:0 10px}
 .mob{display:none;border-top:1px solid var(--line);padding:8px max(5vw,16px) 20px;max-height:75svh;overflow:auto}
 .mob b{display:block;margin:14px 0 4px;font-size:15px;color:var(--gd)}
 .mob a{display:block;padding:9px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
@@ -142,6 +144,7 @@ a.more:hover{text-decoration:underline}
 .plan li.no{color:#8a958f}
 .plan li.no::before{background:#f1f3f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M6 9h6' stroke='%23a3aca7' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat}
 .plan .btn{margin-top:auto;min-height:44px;font-size:15px;padding:0 14px}
+.plan .for{font-size:14px;color:var(--soft);line-height:1.4;min-height:2.8em}
 .plannote{margin-top:14px;font-size:14px;color:var(--soft)}
 
 /* how it works */
@@ -229,7 +232,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 .how{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.how::before{display:none}
 .picks{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.menu{display:none}.burger{display:block}.mob.open{display:block}.quick{display:flex}}
-@media(max-width:600px){.menu{display:none}.burger{display:block}.mob.open{display:block}.quick{display:flex}.nav{gap:12px;padding-block:12px}.brand img{height:54px}.brand span{font-size:16px}
+@media(max-width:600px){.callbar{display:flex}body{padding-bottom:76px}.menu{display:none}.burger{display:block}.mob.open{display:block}.quick{display:flex}.nav{gap:12px;padding-block:12px}.brand img{height:54px}.brand span{font-size:16px}
 .slider{aspect-ratio:3/4}.cta .btn{flex:1 1 100%}
 .trust .wrap{grid-template-columns:minmax(0,1fr)}.ti{border-left:0;padding-left:0}
 .range{grid-template-columns:minmax(0,1fr);gap:12px}.lift{flex-direction:row}.lift .ph{width:128px;flex:none;aspect-ratio:auto;min-height:150px}.lift div{padding:14px 14px 16px}.lift h3{font-size:18px}.lift p{font-size:14px}
@@ -268,7 +271,7 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
 
 <section class="hero" id="top">
   <div class="htext">
-    <h1>Stairlifts &amp; Home Lifts Across Kent &amp; London <span class="hsub">Supplied, installed &amp; looked after</span></h1>
+    <h1>Stairlifts &amp; Home Lifts Across Kent, Sussex &amp; London <span class="hsub">Supplied, installed &amp; looked after by our own engineers</span></h1>
     <p class="lead">Expert advice, professional installation and ongoing support from your local family-run team. Every new lift starts with a <b>free home survey and a written quote</b>. Already have a lift and need a service plan? We can help with that too.</p>
     <div class="cta"><a class="btn" href="#contact">Book a Free Home Survey</a><a class="btn ghost" href="#plans">Cover My Existing Lift</a></div>
     <p class="orcall">Or call us today on <b>0208 936 3060</b></p>
@@ -315,7 +318,7 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
     <a class="lift" href="#contact"><span class="ph"><img class="bk" src="7ac87c3ef4144be1.webp" alt="" loading="lazy"><img class="fg" src="7ac87c3ef4144be1.webp" alt="Outdoor platform lift" loading="lazy"></span><div><h3>Platform lifts</h3><p>Step-free access for wheelchairs, inside or out.</p><span class="pr">Priced after a free survey<small>Service contracts available</small></span></div></a>
     <a class="lift" href="#contact"><span class="ph"><img class="bk" src="71da667fc0a3418d.webp" alt="" loading="lazy"><img class="fg" src="71da667fc0a3418d.webp" alt="Ceiling track hoist" loading="lazy"></span><div><h3>Ceiling hoists</h3><p>Safer transfers from bed, chair or bath.</p><span class="pr">Priced after a free survey<small>Service plans available</small></span></div></a>
   </div>
-  <div class="vatbox"><span class="ico">VAT</span><p><b>You may not have to pay VAT.</b> All our prices exclude VAT. If the lift is for someone with a long-term illness or disability, VAT relief may apply, meaning no VAT to pay. We'll check this with you at the survey.</p></div>
+  <div class="vatbox"><span class="ico">VAT</span><p><b>Starting prices, then a fixed written quote.</b> Your final price depends on your stairs, your home and the model you choose, and we confirm it in writing after the free survey. All prices exclude VAT: if the lift is for someone with a long-term illness or disability, VAT relief may apply, meaning no VAT to pay. We\'ll check this with you at the survey.</p></div>
 </div></section>
 
 <section class="band plans-band" id="plans"><div class="wrap">
@@ -331,11 +334,11 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
     </div>
     <div>
       <div class="plans" aria-live="polite">
-        <div class="plan"><h3>Bronze</h3><div class="amt">£<span class="pp">95</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Weekday call-outs</li><li>Reduced rates on parts</li><li class="no">Evening &amp; weekend call-outs</li><li class="no">Parts and labour included</li></ul><a class="btn ghost" href="#contact">Choose Bronze</a></div>
-        <div class="plan"><h3>Silver</h3><div class="amt">£<span class="pp">245</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Priority breakdown cover</li><li>Evening &amp; weekend call-outs</li><li>Reduced rates on parts</li><li class="no">Parts and labour included</li></ul><a class="btn ghost" href="#contact">Choose Silver</a></div>
-        <div class="plan best"><span class="flag">Most complete</span><h3>Gold</h3><div class="amt">£<span class="pp">345</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Priority breakdown cover</li><li>Evening &amp; weekend call-outs</li><li>Parts and labour included</li><li>Unlimited call-outs</li></ul><a class="btn" href="#contact">Choose Gold</a></div>
+        <div class="plan"><h3>Bronze</h3><p class="for">An annual service, with weekday call-outs if something goes wrong.</p><div class="amt">£<span class="pp">95</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Weekday call-outs</li><li>Reduced rates on parts</li><li class="no">Evening &amp; weekend call-outs</li><li class="no">Parts and labour included</li></ul><a class="btn ghost" href="#contact">Choose Bronze</a></div>
+        <div class="plan"><h3>Silver</h3><p class="for">Priority breakdown cover, including evenings and weekends.</p><div class="amt">£<span class="pp">245</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Priority breakdown cover</li><li>Evening &amp; weekend call-outs</li><li>Reduced rates on parts</li><li class="no">Parts and labour included</li></ul><a class="btn ghost" href="#contact">Choose Silver</a></div>
+        <div class="plan best"><span class="flag">Most complete</span><h3>Gold</h3><p class="for">Our fullest cover, with parts and labour included.</p><div class="amt">£<span class="pp">345</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Priority breakdown cover</li><li>Evening &amp; weekend call-outs</li><li>Parts and labour included</li><li>Unlimited call-outs</li></ul><a class="btn" href="#contact">Choose Gold</a></div>
       </div>
-      <p class="plannote">New to Mobilitybase? We'll carry out an initial service and safety check first, charged as a standard service visit from £95 + VAT. Platform lifts are covered by service contracts, priced after a visit.</p>
+      <p class="plannote"><b style="color:var(--ink)">New customers:</b> before your plan starts we carry out an initial service and safety check. This is charged separately, from £95 + VAT. Platform lifts are covered by service contracts, priced after a visit.</p>
     </div>
   </div>
 </div></section>
@@ -344,10 +347,10 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
   <h2 style="text-align:center">How it works</h2>
   <p class="lead" style="margin-inline:auto;text-align:center">From first call to a fitted lift, you deal with the same local team.</p>
   <div class="how">
-    <div class="step"><div class="num">1</div><h3>Call or send the form</h3><p>Tell us about the stairs or the room. We'll call back at a time that suits you.</p></div>
-    <div class="step"><div class="num">2</div><h3>Free home survey</h3><p>An engineer measures up and talks through the options. No obligation.</p></div>
-    <div class="step"><div class="num">3</div><h3>Written quote</h3><p>A clear price in writing, so you can think it over and talk to family.</p></div>
-    <div class="step"><div class="num">4</div><h3>Fitted &amp; looked after</h3><p>Installed by our own DBS-checked team, then serviced for years to come.</p></div>
+    <div class="step"><div class="num">1</div><h3>Get in touch</h3><p>Tell us about your stairs, your home or your existing lift. We'll call back at a time that suits you.</p></div>
+    <div class="step"><div class="num">2</div><h3>Free home survey</h3><p>One of our engineers visits, measures up and talks you through the options.</p></div>
+    <div class="step"><div class="num">3</div><h3>Clear written quote</h3><p>Costs explained in writing, with time to think it over. No pressure and no obligation.</p></div>
+    <div class="step"><div class="num">4</div><h3>Fitted &amp; looked after</h3><p>Installed by our own DBS-checked, fully insured engineers. Every lift is guaranteed for at least a year.</p></div>
   </div>
   <div class="incl"><span>Fitted by our own engineers</span><span>Minimum 1-year guarantee</span><span>Shown how to use it</span><span>Servicing and repairs after</span></div>
 </div></section>
@@ -413,6 +416,7 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
   <div class="fbot band" style="padding-block:0"><div class="wrap"><span>© 2026 Mobilitybase Ltd. All prices exclude VAT. Design concept only: the form does not send.</span><span>Facebook · Instagram · LinkedIn</span></div></div>
 </footer>
 
+<div class="callbar"><a class="btn" href="tel:02089363060">Call 0208 936 3060</a><a class="btn ghost" href="#contact">Free survey</a></div>
 <script>
 {
 const imgs=[...document.querySelectorAll('#sl .sld')],dots=[...document.querySelectorAll('#sd span')],places=['Kent','Sussex','London'],tg=document.getElementById('tg'),sl=document.getElementById('sl');
