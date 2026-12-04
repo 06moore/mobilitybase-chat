@@ -175,7 +175,7 @@ a.more:hover{text-decoration:underline}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}
 @media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gal figure{margin:0}
-.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.gp{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--tint)}.gp img{position:absolute;inset:0;width:100%;height:100%}.gp .bk{object-fit:cover;filter:blur(18px) brightness(.95);transform:scale(1.15)}.gp .fg{object-fit:contain}
 .gal figcaption{font-weight:700;margin-top:10px}
 
 /* removals band */
@@ -393,14 +393,14 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
   <h2>Recent installations</h2>
   <p class="lead">Real lifts fitted by our engineers.</p>
   <div class="gal">
-    <figure><img src="install-synergy-stairlift-kent.webp" alt="Bespoke Synergy stairlift in Kent" loading="lazy"><figcaption>Synergy stairlift · Kent</figcaption></figure>
-    <figure><img src="install-stairlift-tonbridge.webp" alt="Straight stairlift in Tonbridge" loading="lazy"><figcaption>Straight stairlift · Tonbridge</figcaption></figure>
-    <figure><img src="install-platform-lift-tunbridge-wells.webp" alt="Pollock 40 Series platform lift at a village hall in Tunbridge Wells" loading="lazy"><figcaption>Platform lift · Tunbridge Wells</figcaption></figure>
-    <figure><img src="install-flow-x-curved-stairlift.webp" alt="Flow X curved stairlift" loading="lazy"><figcaption>Flow X curved stairlift</figcaption></figure>
-    <figure><img src="install-savaria-k2-stairlift.webp" alt="Savaria K2 straight stairlift" loading="lazy"><figcaption>Savaria K2 stairlift</figcaption></figure>
-    <figure><img src="install-stairlift-kent.webp" alt="Straight stairlift in Kent" loading="lazy"><figcaption>Straight stairlift · Kent</figcaption></figure>
-    <figure><img src="install-homelift-sussex.webp" alt="Through-floor home lift in Sussex" loading="lazy"><figcaption>Home lift · Sussex</figcaption></figure>
-    <figure><img src="install-homelift-london.webp" alt="Through-floor home lift in London" loading="lazy"><figcaption>Home lift · London</figcaption></figure>
+    <figure><div class="gp"><img class="bk" src="install-synergy-stairlift-kent.webp" alt="" loading="lazy"><img class="fg" src="install-synergy-stairlift-kent.webp" alt="Bespoke Synergy stairlift in Kent" loading="lazy"></div><figcaption>Synergy stairlift · Kent</figcaption></figure>
+    <figure><div class="gp"><img class="bk" src="install-stairlift-tonbridge.webp" alt="" loading="lazy"><img class="fg" src="install-stairlift-tonbridge.webp" alt="Straight stairlift in Tonbridge" loading="lazy"></div><figcaption>Straight stairlift · Tonbridge</figcaption></figure>
+    <figure><div class="gp"><img class="bk" src="install-platform-lift-tunbridge-wells.webp" alt="" loading="lazy"><img class="fg" src="install-platform-lift-tunbridge-wells.webp" alt="Pollock 40 Series platform lift at a village hall in Tunbridge Wells" loading="lazy"></div><figcaption>Platform lift · Tunbridge Wells</figcaption></figure>
+    <figure><div class="gp"><img class="bk" src="install-flow-x-curved-stairlift.webp" alt="" loading="lazy"><img class="fg" src="install-flow-x-curved-stairlift.webp" alt="Flow X curved stairlift" loading="lazy"></div><figcaption>Flow X curved stairlift</figcaption></figure>
+    <figure><div class="gp"><img class="bk" src="install-savaria-k2-stairlift.webp" alt="" loading="lazy"><img class="fg" src="install-savaria-k2-stairlift.webp" alt="Savaria K2 straight stairlift" loading="lazy"></div><figcaption>Savaria K2 stairlift</figcaption></figure>
+    <figure><div class="gp"><img class="bk" src="install-stairlift-kent.webp" alt="" loading="lazy"><img class="fg" src="install-stairlift-kent.webp" alt="Straight stairlift in Kent" loading="lazy"></div><figcaption>Straight stairlift · Kent</figcaption></figure>
+    <figure><div class="gp"><img class="bk" src="install-homelift-sussex.webp" alt="" loading="lazy"><img class="fg" src="install-homelift-sussex.webp" alt="Through-floor home lift in Sussex" loading="lazy"></div><figcaption>Home lift · Sussex</figcaption></figure>
+    <figure><div class="gp"><img class="bk" src="install-homelift-london.webp" alt="" loading="lazy"><img class="fg" src="install-homelift-london.webp" alt="Through-floor home lift in London" loading="lazy"></div><figcaption>Home lift · London</figcaption></figure>
   </div>
 </div></section>
 
