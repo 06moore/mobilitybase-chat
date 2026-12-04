@@ -168,6 +168,7 @@ function mb_form_render( $atts = array() ) {
 		<input type="hidden" name="mb_options_label" value="<?php echo esc_attr( $a['options_label'] ); ?>">
 		<input type="hidden" name="mb_product" value="<?php echo esc_attr( $a['product'] ); ?>" data-mb-product>
 		<div class="mb-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="mb_website" tabindex="-1" autocomplete="off"></label></div>
+		<p class="mb-form__urgent"><strong>Lift broken down or need an emergency call-out?</strong> Please call us on <?php echo mb_tel(); // phpcs:ignore ?>. This form isn’t checked out of hours or at weekends.</p>
 		<div class="mb-form__grid">
 			<?php foreach ( $fields as $f ) :
 				list( $label, $type, $ac, $req ) = $defs[ $f ];

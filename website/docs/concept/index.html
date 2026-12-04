@@ -203,6 +203,7 @@ a.more:hover{text-decoration:underline}
 form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;box-shadow:0 10px 30px rgba(13,36,25,.08)}
 label{font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
 .full{grid-column:1/-1}
+.urgent{margin:0;padding:12px 14px;background:#fff6e5;border-left:4px solid #e0a100;border-radius:8px;font-size:15px;line-height:1.5}.urgent a{font-weight:700;color:var(--ink);white-space:nowrap}
 .pref{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
 .pref legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
 .pref{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pref legend{grid-column:1/-1}
@@ -413,6 +414,7 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
     <div class="areas"><span>Kent</span><span>Sussex</span><span>London</span><span>Tonbridge</span><span>Maidstone</span><span>Sevenoaks</span><span>Tunbridge Wells</span><span>Crawley</span><span>Dartford</span></div>
   </div>
   <form id="f">
+    <p class="urgent full"><b>Lift broken down or need an emergency call-out?</b> Please call us on <a href="tel:02089363060">0208 936 3060</a>. This form isn’t checked out of hours or at weekends.</p>
     <label>Your name<input id="nm" required autocomplete="name"></label>
     <label>Phone number<input id="tel" type="tel" required autocomplete="tel"></label>
     <label class="full">Email address<input id="em" type="email" autocomplete="email"></label>

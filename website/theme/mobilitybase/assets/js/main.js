@@ -147,7 +147,7 @@
 						form.querySelector('.mb-form__foot').hidden = true;
 						var chosen = form.querySelector('.mb-form__chosen');
 						if (chosen) chosen.remove();
-						message(form, true, 'Thank you — your enquiry has been sent. A member of the Mobilitybase team will be in touch shortly.');
+						message(form, true, 'Thank you — your enquiry has been sent. A member of the Mobilitybase team will be in touch shortly. If your lift has broken down, please call us on 0208 936 3060.');
 					} else {
 						Object.keys(res.errors || {}).forEach(function (name) {
 							var f = form.querySelector('[name="' + name + '"]');
