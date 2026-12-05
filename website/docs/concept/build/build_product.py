@@ -99,7 +99,8 @@ js = r'''<script>
 {
 const bg=document.getElementById('bg'),mob=document.getElementById('mob');
 bg.onclick=()=>{const o=mob.classList.toggle('open');bg.setAttribute('aria-expanded',o);};
-mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mob.classList.remove('open');bg.setAttribute('aria-expanded','false');}));
+const hd=document.querySelector('header'),setH=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');setH();new ResizeObserver(setH).observe(hd);
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mob.classList.remove('open');bg.setAttribute('aria-expanded','false');setH();}));
 const tel=document.getElementById('tel'),em=document.getElementById('em'),pref=document.getElementById('pref'),emL=em.closest('label'),telL=tel.closest('label');
 const syncPref=()=>{const byEmail=pref.value==='email';em.required=byEmail;tel.required=!byEmail;emL.dataset.req=byEmail;telL.dataset.req=!byEmail;};pref.addEventListener('change',syncPref);syncPref();
 const ms=document.getElementById('ms');

@@ -204,3 +204,17 @@ document.querySelectorAll('[data-mb-slider]').forEach(function (el) {
 	el.addEventListener('focusout', start);
 	start();
 });
+
+// Keep in-page jumps (menu links to #sections) clear of the sticky header.
+(function () {
+	var hd = document.querySelector('.mb-header');
+	if (!hd) { return; }
+	var root = document.documentElement;
+	var setH = function () {
+		var sticky = getComputedStyle(hd).position === 'sticky';
+		root.style.setProperty('--mb-hh', sticky ? hd.offsetHeight + 'px' : '0px');
+	};
+	setH();
+	window.addEventListener('resize', setH);
+	if (window.ResizeObserver) { new ResizeObserver(setH).observe(hd); }
+})();
