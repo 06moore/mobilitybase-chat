@@ -166,7 +166,7 @@ function mb_warranty_products() {
 /** Warranty plan pages. Prices: Bronze / Silver / Gold per year. */
 function mb_warranties() {
 	$base = array(
-		'bronze' => array( 'Essential cover with an annual service and access to breakdown support when you need it.', 'Pay as you go', array( '1 annual service visit included', 'Pay-as-you-go breakdown support', 'Reduced rates for parts', 'Office hours engineer availability', 'Automatic renewal reminder' ) ),
+		'bronze' => array( 'A one-off service, with pay-as-you-go breakdown support if you need it. Not a warranty.', 'Pay as you go', array( '1 service visit', 'Pay-as-you-go breakdown support', 'Reduced rates for parts', 'Office hours engineer availability', 'Reminder when your next service is due' ) ),
 		'silver' => array( 'Added peace of mind with priority breakdown cover and reduced repair costs.', 'Valid for 12 months', array( '1 annual service visit included', 'Priority breakdown cover', '24/7/365 availability', 'Reduced rates for parts', 'Automatic renewal reminder' ) ),
 		'gold'   => array( 'Complete cover with priority response, parts and labour included for total peace of mind.', 'Valid for 12 months', array( '1 annual service visit included', 'Priority breakdown cover', '24/7/365 availability', 'Parts and labour included', 'All essential parts supplied FOC', 'Automatic renewal reminder' ) ),
 	);
@@ -242,7 +242,8 @@ function mb_prices() {
 		'removal_curved'   => 270,
 		'removal_hoist'    => 360,   // ceiling hoist
 		'removal_homelift' => 1500,  // through-floor home lift
-		'plan_from'        => 95,   // cheapest warranty & service plan per year
+		'plan_from'        => 95,   // Bronze: one-off, pay-as-you-go service (not a yearly plan)
+		'plan_annual_from' => 245,  // cheapest yearly plan (Silver, straight stairlift)
 		'service_oneoff'   => 95,   // one-off stairlift / hoist service
 		'callout'          => 140,  // stairlift / hoist call-out, office hours
 		'straight_from'    => 2300,  // new straight stairlift, fitted
@@ -326,7 +327,7 @@ function mb_landings() {
 	return array(
 		'lift-servicing-kent' => array(
 			'ticks' => array( 'All major makes serviced', 'Clear price before any extra work', 'Annual plans with 24/7 breakdown cover' ),
-			'price' => $p['plan_from'] ? 'Stairlift service £' . $p['service_oneoff'] . ' + VAT · plans from £' . $p['plan_from'] . ' a year + VAT' : '',
+			'price' => $p['plan_from'] ? 'Stairlift service £' . $p['service_oneoff'] . ' + VAT · yearly plans from £' . $p['plan_annual_from'] . ' + VAT' : '',
 			'form'  => sprintf( $service_form, 'Service booking', 'Book my service' ),
 			'form_title' => 'Book a service',
 		),

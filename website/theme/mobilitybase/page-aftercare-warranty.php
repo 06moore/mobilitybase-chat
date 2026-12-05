@@ -9,7 +9,7 @@ $from = mb_prices()['plan_from'];
 <section class="mb-lochero">
 	<div class="mb-wrap mb-lochero__inner">
 		<div class="mb-lochero__text">
-			<?php if ( $from ) : ?><p class="mb-pricebadge">Plans from £<?php echo esc_html( $from ); ?> a year + VAT</p><?php endif; ?>
+			<?php if ( $from ) : ?><p class="mb-pricebadge">Servicing from £<?php echo esc_html( $from ); ?> + VAT · yearly plans from £<?php echo esc_html( mb_prices()['plan_annual_from'] ); ?> + VAT</p><?php endif; ?>
 			<h1>Warranty &amp; Service Plans for Your Lift</h1>
 			<p class="mb-lead">Stairlifts, homelifts and ceiling hoists across Kent, Sussex and London. <strong>Already have a lift and need a service plan?</strong> Choose the cover that suits you.</p>
 			<ul class="mb-ticks">
@@ -35,7 +35,7 @@ $from = mb_prices()['plan_from'];
 		<ol class="mb-steps">
 			<li><strong>Tell us about your lift</strong><span>The make, roughly when it was installed and who fitted it. Call us or use the form above.</span></li>
 			<li><strong>Initial service &amp; safety check</strong><span>An engineer services the lift and checks it’s in safe working order. Any parts it needs first are quoted before we do anything. This is charged as a standard service visit, from £<?php echo esc_html( mb_prices()['service_oneoff'] ); ?> + VAT.</span></li>
-			<li><strong>Choose your plan</strong><span>Pick Bronze, Silver or Gold. From then on we look after your annual service and breakdowns.</span></li>
+			<li><strong>Choose your plan</strong><span>Pay as you go with Bronze, or choose a Silver or Gold yearly plan to cover your annual service and breakdowns.</span></li>
 		</ol>
 		<div class="mb-twocol mb-twocol--top">
 			<div class="mb-prose">
@@ -68,7 +68,7 @@ $from = mb_prices()['plan_from'];
 					<div class="mb-card__img"><?php echo mb_img( $w[4], $w[0] ); // phpcs:ignore ?></div>
 					<div class="mb-card__body">
 						<h3 class="mb-card__title"><?php echo $w[1] ? '<a href="' . esc_url( home_url( $w[1] ) ) . '">' . esc_html( $w[0] ) . '</a>' : esc_html( $w[0] ); ?></h3>
-						<p class="mb-card__price"><?php echo esc_html( $w[5] ); ?><?php echo $w[1] ? ' <small>per year + VAT</small>' : ''; ?></p>
+						<p class="mb-card__price"><?php echo esc_html( $w[5] ); ?><?php echo $w[1] ? ' <small>+ VAT</small>' : ''; ?></p>
 						<p><?php echo esc_html( $w[2] ); ?></p>
 						<p class="mb-card__note"><?php echo esc_html( $w[3] ); ?></p>
 						<?php if ( $w[1] ) : ?>

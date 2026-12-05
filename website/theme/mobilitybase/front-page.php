@@ -55,7 +55,7 @@ $prices = mb_prices();
 				<span class="mb-path__kicker">Already have a lift?</span>
 				<span class="mb-path__title">Warranty &amp; service plans</span>
 				<span class="mb-path__text">Already have a lift and need a service plan? Annual servicing and breakdown cover for stairlifts, homelifts and hoists.</span>
-				<?php if ( $prices['plan_from'] ) : ?><span class="mb-path__price">Plans from £<?php echo esc_html( $prices['plan_from'] ); ?> a year + VAT</span><?php endif; ?>
+				<?php if ( $prices['plan_from'] ) : ?><span class="mb-path__price">Servicing from £<?php echo esc_html( $prices['plan_from'] ); ?> + VAT</span><?php endif; ?>
 				<span class="mb-path__btn">Cover my lift</span>
 			</a>
 			<a class="mb-path" href="<?php echo esc_url( home_url( '/stairlift-removal-kent' ) ); ?>">

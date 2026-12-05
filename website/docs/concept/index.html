@@ -220,6 +220,18 @@ a.more:hover{text-decoration:underline}
 .rrow b em{font-style:normal;font-size:14px;font-weight:600;color:var(--soft);margin-left:3px}
 .rcard .rnote{font-size:13px;color:var(--soft);margin-top:6px;max-width:none}
 
+.svc .cta{margin-top:4px}
+.btn.white.ghostw{background:transparent;color:#fff;border-color:#fff}.btn.white.ghostw:hover{background:#fff;color:var(--deep)}
+.rmstrip{padding-top:0}
+.rmbox{display:flex;align-items:center;gap:32px;border:1px solid var(--line);border-radius:18px;padding:28px 32px;background:var(--tint)}
+.rmbox>div{flex:1}
+.rmbox h2{font-size:clamp(24px,2.4vw,30px)}
+.rmbox>div>p:first-of-type{color:var(--soft);margin-top:8px;max-width:62ch}
+.rmprices{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rmprices span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.rmprices b{color:var(--gd);font-weight:800}
+.rmnote{font-size:13px;color:var(--soft);margin-top:8px}
+@media(max-width:700px){.rmbox{flex-direction:column;align-items:stretch;padding:22px 18px;gap:18px}.rmbox .btn{width:100%}}
 /* contact (kept) */
 .contact-band{background:var(--tint)}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
@@ -293,7 +305,7 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
     <a class="brand" href="#top"><img src="logo.png" alt="Mobilitybase"><span>Call us today on <b>0208 936 3060</b></span></a>
     <ul class="menu">
       <li><a href="#about">About us</a></li>
-      <li><a href="#plans">Services</a><ul class="sub"><li><a href="#plans">Lift servicing &amp; maintenance</a></li><li><a href="#plans">Stairlift servicing</a></li><li><a href="#plans">Repairs &amp; breakdowns</a></li><li><a href="#plans">Stairlift repairs</a></li><li><a href="#plans">LOLER examinations</a></li><li><a href="#removals">Stairlift removal</a></li><li><a href="#removals">Homelift &amp; platform lift removal</a></li></ul></li>
+      <li><a href="#servicing">Services</a><ul class="sub"><li><a href="#servicing">Lift servicing &amp; maintenance</a></li><li><a href="#servicing">Stairlift servicing</a></li><li><a href="#servicing">Repairs &amp; breakdowns</a></li><li><a href="#servicing">Stairlift repairs</a></li><li><a href="#servicing">LOLER examinations</a></li><li><a href="#removals">Stairlift removal</a></li><li><a href="#removals">Homelift &amp; platform lift removal</a></li></ul></li>
       <li><a href="#plans">Aftercare &amp; Warranty</a><ul class="sub"><li><a href="#plans">Warranty &amp; service plans</a></li><li><a href="#plans">Straight stairlift plans</a></li><li><a href="#plans">Curved stairlift plans</a></li><li><a href="#plans">Home lift plans</a></li><li><a href="#plans">Ceiling hoist plans</a></li></ul></li>
       <li><a href="#lifts">Products</a><ul class="sub"><li><a href="straight-stairlifts.html">Straight stairlifts</a></li><li><a href="#lifts">Curved stairlifts</a></li><li><a href="#lifts">Homelifts</a></li><li><a href="#lifts">Platform lifts</a></li><li><a href="#lifts">Ceiling hoists</a></li><li><a href="#contact">Free home survey</a></li></ul></li>
       <li><a href="#contact">Contact</a></li>
@@ -301,10 +313,10 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
     </ul>
     <button class="burger" id="bg" aria-expanded="false" aria-controls="mob" aria-label="Open menu"><i></i></button>
   </div>
-  <nav class="quick" aria-label="Quick links"><a href="#about">About us</a><a href="#plans">Services</a><a href="#plans">Aftercare &amp; Warranty</a><a href="#lifts">Products</a><a href="#contact">Contact</a><a href="#top">Articles</a></nav>
+  <nav class="quick" aria-label="Quick links"><a href="#about">About us</a><a href="#servicing">Services</a><a href="#plans">Aftercare &amp; Warranty</a><a href="#lifts">Products</a><a href="#contact">Contact</a><a href="#top">Articles</a></nav>
   <div class="mob" id="mob">
     <b>Products</b><a href="straight-stairlifts.html">Straight stairlifts</a><a href="#lifts">Curved stairlifts</a><a href="#lifts">Homelifts</a><a href="#lifts">Platform lifts &amp; ceiling hoists</a>
-    <b>Services</b><a href="#plans">Servicing &amp; repairs</a><a href="#removals">Removals</a>
+    <b>Services</b><a href="#servicing">Servicing &amp; repairs</a><a href="#removals">Removals</a>
     <b>Aftercare &amp; Warranty</b><a href="#plans">Warranty &amp; service plans</a>
     <b>More</b><a href="#about">About us</a><a href="#contact">Contact</a><a href="#top">Articles</a>
     <a class="btn" href="#contact">Free Quote</a>
@@ -348,11 +360,11 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
       <h3>A new or reconditioned lift</h3><p>Straight and curved stairlifts, through-floor home lifts, platform lifts and hoists, fitted and guaranteed.</p>
       <p class="from">Stairlifts from <b>£1,400</b> + VAT</p><a class="more" href="#lifts">See starting prices →</a></div>
     <div class="card"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#0b7f41" stroke-width="2.6" stroke-linejoin="round"><path d="M15 3l10 4v7c0 7-5 11-10 13C10 25 5 21 5 14V7z"/><path d="M10 15l4 4 6-7"/></svg></div>
-      <h3>Already have a lift and need a service plan?</h3><p>Annual servicing and repairs for all major makes. Silver and Gold plans include evening and weekend call-outs.</p>
-      <p class="from">Plans from <b>£95</b> a year + VAT</p><a class="more" href="#plans">Ask about a plan →</a></div>
-    <div class="card"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#0b7f41" stroke-width="2.6" stroke-linecap="round"><path d="M5 8h20M11 8V5h8v3M8 8l1.5 18h11L22 8M13 13v8M17 13v8"/></svg></div>
-      <h3>A stairlift taken out</h3><p>Careful removal with the rail taken away, booked at a time that suits the family.</p>
-      <p class="from">Straight from <b>£174</b> + VAT</p><a class="more" href="#removals">Book a removal →</a></div>
+      <h3>Already have a lift and need a service plan?</h3><p>Servicing and repairs for all major makes. Pay as you go, or choose a Silver or Gold yearly plan with evening and weekend call-outs.</p>
+      <p class="from">Servicing from <b>£95</b> + VAT</p><a class="more" href="#servicing">Servicing &amp; plans →</a></div>
+    <div class="card"><div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#0b7f41" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 5.5a6 6 0 0 0-6.9 8.1L5.5 19.7a2.3 2.3 0 0 0 3.3 3.3l6.1-6.1a6 6 0 0 0 8.1-6.9l-3.6 3.6-3.2-.8-.8-3.2z"/></svg></div>
+      <h3>Lift broken down or needs a repair?</h3><p>Breakdowns and repairs for stairlifts, home lifts, platform lifts and hoists. Call us and we’ll get an engineer out.</p>
+      <p class="from">Call-outs from <b>£140</b> + VAT</p><a class="more" href="tel:02089363060">Call 0208 936 3060 →</a></div>
   </div>
 </div></section>
 
@@ -366,6 +378,20 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
     <a class="lift" href="#contact"><span class="ph"><img class="bk" src="71da667fc0a3418d.webp" alt="" loading="lazy"><img class="fg" src="71da667fc0a3418d.webp" alt="Ceiling track hoist" loading="lazy"></span><div><h3>Ceiling hoists</h3><p>Safer transfers from bed, chair or bath.</p><span class="pt"><span class="row"><span>New</span><b><small>from</small>£2,450</b></span><span class="vat">+ VAT, fully fitted</span></span></div></a>
   </div>
   <div class="vatbox"><span class="ico">VAT</span><div><p><b>Starting prices, then a fixed written quote.</b> Your final price depends on your stairs, your home and the model you choose, and we confirm it in writing after the free survey. Reconditioned lifts depend on what we have in stock.</p><p style="margin-top:8px"><b>No VAT to pay if you qualify.</b> All prices exclude VAT. If the lift is for someone with a long-term illness or disability, VAT relief may apply. To claim it, just fill in the VAT declaration on our order form.</p></div></div>
+</div></section>
+
+<section class="band removal svc" id="servicing"><div class="wrap">
+  <div><h2>Stairlift &amp; lift servicing and repairs</h2><p>Already have a lift? We service and repair stairlifts, home lifts, platform lifts and ceiling hoists across Kent, Sussex and London.</p>
+    <ul class="rticks"><li>All major makes, including Stannah, Acorn, Brooks and Handicare</li><li>Clear price before any extra work</li><li>Reminder when your next service is due</li></ul>
+    <div class="cta"><a class="btn white" href="#contact">Book a service</a><a class="btn white ghostw" href="tel:02089363060">Broken down? Call us</a></div></div>
+  <div class="rcard"><h3>Servicing prices</h3>
+    <div class="rrow"><span>Stairlift service</span><i></i><b>£95</b></div>
+    <div class="rrow"><span>Ceiling hoist service</span><i></i><b>£95</b></div>
+    <div class="rrow"><span>Home lift service</span><i></i><b>£145</b></div>
+    <div class="rrow"><span>Call-out</span><i></i><b><small>from</small>£140</b></div>
+    <div class="rrow"><span>Yearly plans</span><i></i><b><small>from</small>£245</b></div>
+    <p class="rnote">All prices + VAT. Platform lift servicing is priced after a visit.</p>
+  </div>
 </div></section>
 
 <section class="band plans-band" id="plans"><div class="wrap">
@@ -382,7 +408,7 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
     <div>
       <p class="showing">Prices shown for a <b id="plk">straight stairlift</b></p>
       <div class="plans" aria-live="polite">
-        <div class="plan"><h3>Bronze</h3><p class="for">An annual service, with weekday call-outs if something goes wrong.</p><div class="amt">£<span class="pp">95</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Weekday call-outs only</li><li>Reduced rates on parts</li></ul><a class="btn ghost" href="#contact">Choose Bronze</a></div>
+        <div class="plan"><h3>Bronze</h3><p class="for">Pay as you go: a one-off service, not a warranty.</p><div class="amt">£<span class="pp">95</span> <small>one-off + VAT</small></div><ul><li>One service visit</li><li>Weekday call-outs, charged as you go</li><li>Reduced rates on parts</li></ul><a class="btn ghost" href="#contact">Choose Bronze</a></div>
         <div class="plan"><h3>Silver</h3><p class="for">Priority breakdown cover, including evenings and weekends.</p><div class="amt">£<span class="pp">245</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Priority breakdown cover</li><li>Evening &amp; weekend call-outs</li><li>Reduced rates on parts</li></ul><a class="btn ghost" href="#contact">Choose Silver</a></div>
         <div class="plan best"><span class="flag">Most complete</span><h3>Gold</h3><p class="for">Our fullest cover, with parts and labour included.</p><div class="amt">£<span class="pp">345</span> <small>/ year + VAT</small></div><ul><li>Annual service visit</li><li>Priority breakdown cover</li><li>Evening &amp; weekend call-outs</li><li>Parts and labour included</li><li>Unlimited call-outs</li></ul><a class="btn" href="#contact">Choose Gold</a></div>
       </div>
@@ -435,19 +461,12 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
   </div>
 </div></section>
 
-<section class="band removal" id="removals"><div class="wrap">
-  <div><h2>Need a lift removed?</h2><p>Stairlifts, ceiling hoists, home lifts and platform lifts taken out safely and tidily, at a time that suits the family.</p>
-    <ul class="rticks"><li>Lift, rail and fixings taken away</li><li>Price confirmed before we book</li><li>Equipment disposed of properly</li></ul>
-    <a class="btn white" href="#contact">Book a removal</a></div>
-  <div class="rcard"><h3>Removal prices</h3>
-    <div class="rrow"><span>Straight stairlift</span><i></i><b><small>from</small>£174</b></div>
-    <div class="rrow"><span>Curved stairlift</span><i></i><b><small>from</small>£270</b></div>
-    <div class="rrow"><span>Ceiling hoist</span><i></i><b><small>from</small>£360</b></div>
-    <div class="rrow"><span>Home lift</span><i></i><b><small>from</small>£1,500</b></div>
-    <div class="rrow"><span>Platform lift</span><i></i><b>POA</b></div>
-    <p class="rnote">All prices + VAT. Platform lift prices depend on the size of the lift.</p>
-  </div>
-</div></section>
+<section class="band rmstrip" id="removals"><div class="wrap"><div class="rmbox">
+  <div><h2>Need a lift removed?</h2><p>Stairlifts, ceiling hoists, home lifts and platform lifts taken out safely and tidily, at a time that suits the family. Lift, rail and fixings taken away.</p>
+    <p class="rmprices"><span>Straight stairlift <b>from £174</b></span><span>Curved stairlift <b>from £270</b></span><span>Ceiling hoist <b>from £360</b></span><span>Home lift <b>from £1,500</b></span><span>Platform lift <b>POA</b></span></p>
+    <p class="rmnote">All prices + VAT.</p></div>
+  <a class="btn ghost" href="#contact">Ask about a removal</a>
+</div></div></section>
 
 <section class="band contact-band" id="contact"><div class="wrap contact">
   <div>
@@ -480,7 +499,7 @@ form{grid-template-columns:minmax(0,1fr);padding:20px}.big{font-size:48px}
       <p style="margin-top:12px">Unit 29, Branbridges Industrial Estate, Branbridges Road, East Peckham, Tonbridge, Kent TN12 5HF<br><a href="#contact" style="color:#fff">info@mobilitybase.co.uk</a></p>
       <div class="fbadges"><span>★ 5.0 Google</span><span>Fully insured</span></div></div>
     <div><h4>Stairlifts &amp; Lifts</h4><a href="straight-stairlifts.html">Straight stairlifts</a><a href="#lifts">Curved stairlifts</a><a href="#lifts">Home lifts</a><a href="#lifts">Platform lifts</a><a href="#lifts">Ceiling hoists</a><a href="#contact">Free home survey</a></div>
-    <div><h4>Servicing &amp; Repairs</h4><a href="#plans">Service plans</a><a href="#plans">Stairlift servicing</a><a href="#plans">Stairlift repairs</a><a href="#plans">Lift repairs &amp; breakdowns</a><a href="#plans">LOLER examinations</a></div>
+    <div><h4>Servicing &amp; Repairs</h4><a href="#plans">Service plans</a><a href="#servicing">Stairlift servicing</a><a href="#servicing">Stairlift repairs</a><a href="#servicing">Lift repairs &amp; breakdowns</a><a href="#servicing">LOLER examinations</a></div>
     <div><h4>Company</h4><a href="#removals">Stairlift removal</a><a href="#removals">Lift removals</a><a href="#about">About us</a><a href="#top">Articles</a><a href="#contact">Contact</a></div>
   </div></div>
   <div class="fbot band" style="padding-block:0"><div class="wrap"><span>© 2026 Mobilitybase Ltd. All prices exclude VAT. Design concept only: the form does not send.</span><span>Facebook · Instagram · LinkedIn</span></div></div>
