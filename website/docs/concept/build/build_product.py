@@ -9,6 +9,8 @@ header = idx[idx.index('<header>'): idx.index('</header>') + 9]
 ti = idx.index('<div class="trust">'); trust = idx[ti: idx.index('\n</div></div>', ti) + 13]
 contact = idx[idx.index('<section class="band contact-band"'): idx.index('<footer>')]
 footer = idx[idx.index('<footer>'): idx.index('</footer>') + 9]
+ri = idx.index('<section class="band revs"'); revsec = idx[ri: idx.index('</div></section>', ri) + 16].replace(' id="about"', '')
+rvjs = idx[idx.index("const rvs=document.getElementById('rvs');"): idx.index("const tel=document.getElementById('tel')")]
 callbar = re.search(r'<div class="callbar">.*?</div>', idx).group(0)
 
 def homelinks(s):
@@ -19,6 +21,8 @@ header = homelinks(header).replace('href="./#top"', 'href="./"')
 footer = homelinks(footer).replace('href="./#top"', 'href="./"')
 i = body.index('<div class="trust">'); j = body.index('<section class="band" id="models">')
 body = body[:i] + trust + '\n\n' + body[j:]
+ri = body.index('<section class="band revs">'); rj = body.index('</div></section>', ri) + 16
+body = body[:ri] + revsec + body[rj:]
 
 contact = contact.replace('<h2>Book your free home survey</h2>', '<h2>Book your free stairlift survey</h2>')
 contact = contact.replace('<option>A new or reconditioned stairlift</option>', '<option selected>A new or reconditioned stairlift</option>')
@@ -101,7 +105,7 @@ const bg=document.getElementById('bg'),mob=document.getElementById('mob');
 bg.onclick=()=>{const o=mob.classList.toggle('open');bg.setAttribute('aria-expanded',o);};
 const hd=document.querySelector('header'),setH=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');setH();new ResizeObserver(setH).observe(hd);
 mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mob.classList.remove('open');bg.setAttribute('aria-expanded','false');setH();}));
-const tel=document.getElementById('tel'),em=document.getElementById('em'),pref=document.getElementById('pref'),emL=em.closest('label'),telL=tel.closest('label');
+'''+rvjs+r'''const tel=document.getElementById('tel'),em=document.getElementById('em'),pref=document.getElementById('pref'),emL=em.closest('label'),telL=tel.closest('label');
 const syncPref=()=>{const byEmail=pref.value==='email';em.required=byEmail;tel.required=!byEmail;emL.dataset.req=byEmail;telL.dataset.req=!byEmail;};pref.addEventListener('change',syncPref);syncPref();
 const ms=document.getElementById('ms');
 document.querySelectorAll('[data-model]').forEach(a=>a.addEventListener('click',()=>{ms.value='I’m interested in the '+a.dataset.model+'.';}));
